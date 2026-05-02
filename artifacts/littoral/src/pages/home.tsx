@@ -82,7 +82,7 @@ export default function Home() {
       {/* Collector CTA + Footer */}
       <section className="py-32 pb-16 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
         <FadeIn className="max-w-2xl mx-auto flex flex-col items-center">
-          <p className="text-[#B8C0C2] mb-12 text-lg">For private collectors and curated spaces.</p>
+          <p className="font-sans text-xs tracking-[0.3em] uppercase text-[#B8C0C2] font-light mb-12">For private collectors and curated spaces.</p>
           <Link href="/viewing" className="inline-block border border-[#BFA37A] text-[#BFA37A] px-10 py-4 text-sm tracking-[0.2em] uppercase hover:bg-[#BFA37A] hover:text-[#1C1C1C] transition-colors">
             Request Information
           </Link>
