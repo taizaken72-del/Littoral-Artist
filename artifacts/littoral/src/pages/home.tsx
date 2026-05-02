@@ -86,7 +86,7 @@ export default function Home() {
             Request Information
           </Link>
         </FadeIn>
-        <div className="mt-20 pt-8 border-t border-white/10 w-full max-w-2xl flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-[#6B7280]">
+        <div className="mt-20 w-full max-w-2xl flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-white/70">
           <a href="mailto:romi@nosaraart.com" className="hover:text-[#F8F6F2] transition-colors">
             romi@nosaraart.com
           </a>
