@@ -68,11 +68,11 @@ export default function Home() {
       {/* Story Section */}
       <section className="py-32 px-6 md:px-16 max-w-screen-xl mx-auto w-full text-center">
         <FadeIn>
-          <p className="text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="font-serif text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto leading-relaxed">
             A quiet exploration of contrast and balance —
             texture and flow, depth and light.
           </p>
-          <p className="text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto font-light leading-relaxed mt-6">
+          <p className="font-serif text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto leading-relaxed mt-6">
             Created on the Pacific coast of Costa Rica,
             each work carries the rhythm of the ocean
             and the grounding presence of the earth.
