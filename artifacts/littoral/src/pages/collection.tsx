@@ -7,7 +7,7 @@ export default function Collection() {
     <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-16 max-w-[1600px] mx-auto">
       <FadeIn className="mb-20 text-center md:text-left">
         <h1 className="font-serif text-5xl md:text-6xl text-[#1C1C1C] mb-6">Collection</h1>
-        <p className="text-lg text-[#C8B99A] max-w-xl">
+        <p className="text-lg text-[#8B7A65] max-w-xl">
           A curated selection of original works.<br />Each piece is unique and available by inquiry.
         </p>
       </FadeIn>
