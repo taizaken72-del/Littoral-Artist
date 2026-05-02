@@ -54,3 +54,9 @@ id = "4GSkjWhn8btFk8PBTp_Gy"
 uri = "file://artifacts/littoral/src/assets/artist-portrait.png"
 type = "image"
 title = "Artist portrait"
+
+[[generated]]
+id = "cylJal7wYaAfg-KgLNraY"
+uri = "file://artifacts/rons-list/src/assets/hero-nosara.png"
+type = "image"
+title = "Nosara jungle terrace golden hour"
