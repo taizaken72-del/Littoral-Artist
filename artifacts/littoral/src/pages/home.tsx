@@ -55,26 +55,35 @@ export default function Home() {
       <section className="py-32 bg-[#EAE3D9] flex items-center justify-center px-6 text-center">
         <FadeIn className="max-w-4xl mx-auto">
           <p className="font-serif italic text-3xl md:text-5xl leading-tight text-[#1C1C1C] opacity-90">
-            "Littoral exists in the space where elements converge — land and sea, stillness and movement, memory and horizon."
+            "Littoral exists in the space where elements converge —
+            where land dissolves into sea, and stillness meets motion."
+          </p>
+          <p className="font-serif text-xl md:text-2xl leading-relaxed text-[#1C1C1C]/70 mt-8">
+            Each piece is a reflection of this meeting point —
+            raw, fluid, and deeply connected to the natural world.
           </p>
         </FadeIn>
       </section>
       {/* Story Section */}
       <section className="py-32 px-6 md:px-16 max-w-screen-xl mx-auto w-full text-center">
         <FadeIn>
-          <h2 className="font-serif text-3xl md:text-4xl text-[#1C1C1C] mb-8">The Coastal Dialogue</h2>
           <p className="text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto font-light leading-relaxed">
-            Created on the Pacific coast, the collection reflects a quiet dialogue between ocean, landscape, and form. Each piece is a meditation on the elemental forces that shape our environment.
+            A quiet exploration of contrast and balance —
+            texture and flow, depth and light.
+          </p>
+          <p className="text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto font-light leading-relaxed mt-6">
+            Created on the Pacific coast of Costa Rica,
+            each work carries the rhythm of the ocean
+            and the grounding presence of the earth.
           </p>
         </FadeIn>
       </section>
       {/* Collector CTA */}
       <section className="py-32 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
         <FadeIn className="max-w-2xl mx-auto flex flex-col items-center">
-          <h2 className="font-serif text-3xl md:text-4xl mb-6">For Private Collectors</h2>
-          <p className="text-[#B8C0C2] mb-12 text-lg">Available by inquiry only. The collection is viewable by appointment in our coastal gallery space.</p>
+          <p className="text-[#B8C0C2] mb-12 text-lg">For private collectors and curated spaces.</p>
           <Link href="/viewing" className="inline-block border border-[#BFA37A] text-[#BFA37A] px-10 py-4 text-sm tracking-[0.2em] uppercase hover:bg-[#BFA37A] hover:text-[#1C1C1C] transition-colors">
-            Request Acquisition
+            Request Information
           </Link>
         </FadeIn>
       </section>
