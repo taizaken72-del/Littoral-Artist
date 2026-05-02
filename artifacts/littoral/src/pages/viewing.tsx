@@ -2,6 +2,8 @@ import FadeIn from "@/components/FadeIn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Mail } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 
 export default function Viewing() {
   return (
@@ -47,6 +49,15 @@ export default function Viewing() {
             Request Private Viewing
           </button>
         </form>
+
+        <div className="mt-12 flex items-center justify-center gap-8">
+          <a href="mailto:romi@nosaraart.com" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+            <Mail className="w-5 h-5" />
+          </a>
+          <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+            <SiInstagram className="w-5 h-5" />
+          </a>
+        </div>
 
       </FadeIn>
     </div>
