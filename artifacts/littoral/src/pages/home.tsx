@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { MoveRight } from "lucide-react";
+import { MoveRight, Mail } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 import FadeIn from "@/components/FadeIn";
 import { artworks } from "@/lib/data";
 import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
@@ -86,13 +87,12 @@ export default function Home() {
             Request Information
           </Link>
         </FadeIn>
-        <div className="mt-20 w-full max-w-2xl flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-white/70">
-          <a href="mailto:romi@nosaraart.com" className="hover:text-[#F8F6F2] transition-colors">
-            romi@nosaraart.com
+        <div className="mt-20 flex items-center justify-center gap-8">
+          <a href="mailto:romi@nosaraart.com" className="text-white/60 hover:text-white transition-colors">
+            <Mail className="w-5 h-5" />
           </a>
-          <span className="hidden md:block">—</span>
-          <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="hover:text-[#F8F6F2] transition-colors">
-            Instagram
+          <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">
+            <SiInstagram className="w-5 h-5" />
           </a>
         </div>
       </section>
