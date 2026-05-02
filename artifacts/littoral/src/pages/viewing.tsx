@@ -1,11 +1,24 @@
+import { useState } from "react";
 import FadeIn from "@/components/FadeIn";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 
 export default function Viewing() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Private Viewing Request — ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    );
+    window.location.href = `mailto:romi@nosaraart.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-16 bg-[#EAE3D9] flex flex-col items-center justify-center">
       <FadeIn className="max-w-2xl w-full mx-auto">
@@ -16,10 +29,13 @@ export default function Viewing() {
           </p>
         </div>
 
-        <form className="space-y-8 bg-[#F8F6F2] p-8 md:p-12 shadow-sm" onSubmit={(e) => e.preventDefault()}>
+        <form className="space-y-8 bg-[#F8F6F2] p-8 md:p-12 shadow-sm" onSubmit={handleSubmit}>
           <div className="space-y-2">
             <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Name</label>
-            <Input 
+            <Input
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className="border-b border-[#B8C0C2] bg-transparent rounded-none px-0 focus-visible:ring-0 focus-visible:border-[#1C1C1C] transition-colors"
               placeholder="Your full name"
             />
@@ -27,8 +43,11 @@ export default function Viewing() {
 
           <div className="space-y-2">
             <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Email</label>
-            <Input 
+            <Input
+              required
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="border-b border-[#B8C0C2] bg-transparent rounded-none px-0 focus-visible:ring-0 focus-visible:border-[#1C1C1C] transition-colors"
               placeholder="Your email address"
             />
@@ -36,13 +55,16 @@ export default function Viewing() {
 
           <div className="space-y-2">
             <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Inquiry Details</label>
-            <Textarea 
+            <Textarea
+              required
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               className="border-b border-[#B8C0C2] bg-transparent rounded-none px-0 focus-visible:ring-0 focus-visible:border-[#1C1C1C] transition-colors min-h-[120px] resize-none"
               placeholder="Please provide details regarding your interest..."
             />
           </div>
 
-          <button 
+          <button
             type="submit"
             className="w-full border border-[#1C1C1C] bg-[#1C1C1C] text-[#F8F6F2] px-8 py-4 text-sm tracking-[0.2em] uppercase hover:bg-transparent hover:text-[#1C1C1C] transition-colors"
           >
