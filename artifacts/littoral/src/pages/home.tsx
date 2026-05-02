@@ -13,7 +13,7 @@ export default function Home() {
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#183C3F] text-[#F8F6F2]">
         <div className="absolute inset-0 bg-black/10 z-0"></div>
         <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4" duration={1.2}>
-          <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] opacity-90 mb-12" />
+          <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] mb-12" style={{ mixBlendMode: "screen" }} />
           <Link href="/viewing" className="group flex items-center space-x-3 text-sm tracking-[0.2em] uppercase opacity-80 hover:opacity-100 transition-opacity">
             <span>Private Viewing</span>
             <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
