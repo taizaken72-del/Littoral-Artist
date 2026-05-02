@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { MoveRight } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import { artworks } from "@/lib/data";
+import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
+
 export default function Home() {
   const featured = artworks.filter((a) => a.featured).slice(0, 3);
 
@@ -9,19 +11,9 @@ export default function Home() {
     <div className="w-full flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#183C3F] text-[#F8F6F2]">
+        <div className="absolute inset-0 bg-black/10 z-0"></div>
         <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4" duration={1.2}>
-          <div className="flex flex-col items-center mb-12 select-none">
-            <h1 className="font-serif text-[4rem] md:text-[7rem] tracking-[0.25em] font-light text-white leading-none mb-6">
-              LITTORAL
-            </h1>
-            <p className="font-serif text-sm md:text-base tracking-wider text-white/70 mb-3">
-              By Jonathan Greenberg
-            </p>
-            <div className="w-24 h-px bg-white/30 mb-5" />
-            <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-white/50 font-light">
-              Where Land and Sea Meet
-            </p>
-          </div>
+          <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] mb-12" style={{ mixBlendMode: "screen" }} />
           <Link href="/viewing" className="group flex items-center space-x-3 text-sm tracking-[0.2em] uppercase opacity-80 hover:opacity-100 transition-opacity">
             <span>Private Viewing</span>
             <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
