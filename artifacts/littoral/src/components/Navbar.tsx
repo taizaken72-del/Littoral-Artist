@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <nav className={navClass}>
-      <Link href="/" className="font-serif text-2xl tracking-[0.35em] font-light">
+      <Link href="/" className="font-serif text-2xl tracking-[0.15em] font-light">
         LITTORAL
       </Link>
       <div className="hidden md:flex items-center space-x-12">
