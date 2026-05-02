@@ -78,25 +78,24 @@ export default function Home() {
           </p>
         </FadeIn>
       </section>
-      {/* Collector CTA */}
-      <section className="py-32 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
+      {/* Collector CTA + Footer */}
+      <section className="py-32 pb-16 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
         <FadeIn className="max-w-2xl mx-auto flex flex-col items-center">
           <p className="text-[#B8C0C2] mb-12 text-lg">For private collectors and curated spaces.</p>
           <Link href="/viewing" className="inline-block border border-[#BFA37A] text-[#BFA37A] px-10 py-4 text-sm tracking-[0.2em] uppercase hover:bg-[#BFA37A] hover:text-[#1C1C1C] transition-colors">
             Request Information
           </Link>
         </FadeIn>
+        <div className="mt-20 pt-8 border-t border-white/10 w-full max-w-2xl flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-[#6B7280]">
+          <a href="mailto:romi@nosaraart.com" className="hover:text-[#F8F6F2] transition-colors">
+            romi@nosaraart.com
+          </a>
+          <span className="hidden md:block">—</span>
+          <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="hover:text-[#F8F6F2] transition-colors">
+            Instagram
+          </a>
+        </div>
       </section>
-      {/* Footer */}
-      <footer className="py-16 px-6 bg-[#F8F6F2] border-t border-[#EAE3D9] flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-[#6B7280]">
-        <a href="mailto:romi@nosaraart.com" className="hover:text-[#1C1C1C] transition-colors">
-          romi@nosaraart.com
-        </a>
-        <span className="hidden md:block">—</span>
-        <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1C1C] transition-colors">
-          Instagram
-        </a>
-      </footer>
     </div>
   );
 }
