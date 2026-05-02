@@ -54,7 +54,7 @@ export default function Home() {
       {/* Philosophy Quote */}
       <section className="py-32 bg-[#EAE3D9] flex items-center justify-center px-6 text-center">
         <FadeIn className="max-w-4xl mx-auto">
-          <p className="text-3xl md:text-5xl leading-tight text-[#1C1C1C] opacity-90">
+          <p className="font-serif text-xl md:text-3xl leading-relaxed text-[#1C1C1C] opacity-90">
             "Littoral exists in the space where elements converge —
             where land dissolves into sea, and stillness meets motion."
           </p>
