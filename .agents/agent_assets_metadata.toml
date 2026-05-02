@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "ZSqhQyQ0IxOa_pn9Mc1nc"
+uri = "file://artifacts/littoral/src/assets/artwork-1.png"
+type = "image"
+title = "Coastal abstract painting 1"
+
+[[generated]]
+id = "heFF81L-wgOKv6B-JhUSb"
+uri = "file://artifacts/littoral/src/assets/artwork-2.png"
+type = "image"
+title = "Coastal abstract painting 2"
+
+[[generated]]
+id = "1wJ85RPeiW85ObN6iNYbJ"
+uri = "file://artifacts/littoral/src/assets/artwork-3.png"
+type = "image"
+title = "Coastal abstract painting 3"
+
+[[generated]]
+id = "EwcCKnUlxEjiwECDMBjRW"
+uri = "file://artifacts/littoral/src/assets/artwork-4.png"
+type = "image"
+title = "Coastal abstract painting 4"
+
+[[generated]]
+id = "Ki2MBXBzG0h7Yp5f4F4MC"
+uri = "file://artifacts/littoral/src/assets/artwork-5.png"
+type = "image"
+title = "Coastal abstract painting 5"
+
+[[generated]]
+id = "6RBEq5FsWpbIa8jbbEViz"
+uri = "file://artifacts/littoral/src/assets/artwork-6.png"
+type = "image"
+title = "Coastal abstract painting 6"
+
+[[generated]]
+id = "4bp4ro5zZi88loT4FO7At"
+uri = "file://artifacts/littoral/src/assets/artwork-7.png"
+type = "image"
+title = "Coastal abstract painting 7"
+
+[[generated]]
+id = "B37wRF3RTtvUM4UNZuv6t"
+uri = "file://artifacts/littoral/src/assets/artwork-8.png"
+type = "image"
+title = "Coastal abstract painting 8"
+
+[[generated]]
+id = "4GSkjWhn8btFk8PBTp_Gy"
+uri = "file://artifacts/littoral/src/assets/artist-portrait.png"
+type = "image"
+title = "Artist portrait"

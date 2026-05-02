@@ -1,0 +1,163 @@
+Build a premium artist website for “LITTORAL by Jonathan Greenberg.”
+
+This is NOT a tropical Costa Rica site.
+This is NOT a casual beach brand.
+This is a private international coastal art collection for serious buyers.
+
+Use the uploaded logo as the core visual direction.
+
+Overall feel:
+- Quiet luxury
+- High-end gallery
+- Coastal sophistication
+- Calm, minimal, slightly mysterious
+- Think London / NYC gallery meets Aman / Six Senses
+
+Colors:
+Hero only:
+Deep ocean gradient using:
+#0F2A2E
+#183C3F
+#22484B
+
+Main site:
+Warm white #F8F6F2
+Soft sand #EAE3D9
+Deep charcoal #1C1C1C
+Mist gray #B8C0C2
+Minimal brushed gold #BFA37A
+
+Rules:
+- Gradient only for hero
+- Rest of site should be light, warm, clean
+- No bright blue
+- No turquoise
+- No tropical colors
+- Lots of empty space
+- Minimal text
+
+Typography:
+Headlines:
+Use Playfair Display or Cormorant Garamond
+
+Body:
+Use Inter or Helvetica Neue style font
+
+Structure:
+
+HOME PAGE
+
+Hero:
+Dark ocean gradient background.
+Center the logo/text style.
+
+Text:
+LITTORAL
+By Jonathan Greenberg
+Where Land Meets Sea
+
+Button:
+Private Viewing
+
+Featured Works:
+Show 3–5 artworks only.
+Large images.
+Lots of spacing.
+No clutter.
+
+Philosophy section:
+Use this copy:
+“Littoral exists in the space where elements converge — land and sea, stillness and movement, memory and horizon.”
+
+Story section:
+Short emotional copy:
+“Created on the Pacific coast, the collection reflects a quiet dialogue between ocean, landscape, and form.”
+
+Collector CTA:
+Text:
+“For private collectors. Available by inquiry only.”
+
+Button:
+Request Acquisition
+
+GALLERY / COLLECTION PAGE
+
+- Warm white background
+- Clean grid
+- Large artwork images
+- Subtle hover zoom
+- No dark background
+- No clutter
+
+Each artwork card:
+- Image
+- Title
+- Medium
+- Available by inquiry
+
+ARTWORK DETAIL PAGE
+
+Layout:
+- Large artwork image on left
+- Details on right
+
+Details:
+- Title
+- Dimensions
+- Medium
+- Availability
+
+Button:
+Request Acquisition
+
+Do NOT use the words “Buy” or “Shop.”
+Use “Inquiry,” “Private Viewing,” and “Acquisition.”
+
+ABOUT PAGE
+
+Tone:
+Confident, controlled, minimal.
+
+Include:
+- Artist portrait placeholder
+- Ocean as core inspiration
+- Land and sea concept
+- Short personal journey without being dramatic
+
+Use short paragraphs only.
+
+PRIVATE VIEWING / CONTACT PAGE
+
+Headline:
+Private Viewings
+
+Copy:
+“Private viewings are available in Nosara by appointment.”
+
+Form:
+- Name
+- Email
+- Message
+
+Button:
+Request Private Viewing
+
+Optional:
+Add Instagram link.
+
+Animations:
+- Minimal fade-ins
+- Slow reveal
+- No bouncy animations
+- No flashy effects
+
+Mobile:
+- Must feel spacious
+- Large images
+- Minimal text
+- Perfect spacing
+
+Important:
+This website should feel like a private gallery, not an online store.
+It should sell access, exclusivity, and serious artwork.
+Make it quiet, expensive, refined, and minimal.
