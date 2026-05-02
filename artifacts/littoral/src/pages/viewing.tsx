@@ -48,11 +48,6 @@ export default function Viewing() {
           </button>
         </form>
 
-        <div className="mt-16 text-center">
-          <a href="#" className="text-xs tracking-widest uppercase text-[#B8C0C2] hover:text-[#1C1C1C] transition-colors">
-            Instagram
-          </a>
-        </div>
       </FadeIn>
     </div>
   );
