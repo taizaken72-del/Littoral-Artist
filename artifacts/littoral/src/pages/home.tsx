@@ -11,7 +11,7 @@ export default function Home() {
     <div className="w-full flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F2A2E] via-[#183C3F] to-[#22484B] text-[#F8F6F2]">
-        <div className="absolute inset-0 bg-black/10 z-0"></div>
+        <div className="absolute inset-0 z-0 border-t-[#e3dcce] border-r-[#e3dcce] border-b-[#e3dcce] border-l-[#e3dcce] bg-[#1c2a2e]"></div>
         <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4" duration={1.2}>
           <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] opacity-90 mb-12" />
           <Link href="/viewing" className="group flex items-center space-x-3 text-sm tracking-[0.2em] uppercase opacity-80 hover:opacity-100 transition-opacity">
@@ -20,7 +20,6 @@ export default function Home() {
           </Link>
         </FadeIn>
       </section>
-
       {/* Featured Works */}
       <section className="py-32 px-6 md:px-16 max-w-screen-2xl mx-auto w-full">
         <FadeIn>
@@ -52,7 +51,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
       {/* Philosophy Quote */}
       <section className="py-32 bg-[#EAE3D9] flex items-center justify-center px-6 text-center">
         <FadeIn className="max-w-4xl mx-auto">
@@ -61,7 +59,6 @@ export default function Home() {
           </p>
         </FadeIn>
       </section>
-
       {/* Story Section */}
       <section className="py-32 px-6 md:px-16 max-w-screen-xl mx-auto w-full text-center">
         <FadeIn>
@@ -71,7 +68,6 @@ export default function Home() {
           </p>
         </FadeIn>
       </section>
-
       {/* Collector CTA */}
       <section className="py-32 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
         <FadeIn className="max-w-2xl mx-auto flex flex-col items-center">
