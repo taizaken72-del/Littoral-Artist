@@ -88,7 +88,7 @@ export default function Home() {
         </FadeIn>
       </section>
       {/* Footer */}
-      <footer className="py-16 px-6 bg-[#F8F6F2] border-t border-[#EAE3D9] flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-[#B8C0C2]">
+      <footer className="py-16 px-6 bg-[#F8F6F2] border-t border-[#EAE3D9] flex flex-col md:flex-row items-center justify-center gap-8 text-sm tracking-widest uppercase text-[#6B7280]">
         <a href="mailto:romi@nosaraart.com" className="hover:text-[#1C1C1C] transition-colors">
           romi@nosaraart.com
         </a>
