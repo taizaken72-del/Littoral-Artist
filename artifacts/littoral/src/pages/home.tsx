@@ -25,7 +25,7 @@ export default function Home() {
       <section className="py-32 px-8 md:px-16 lg:px-24 w-full">
         <FadeIn>
           <div className="flex flex-col md:flex-row items-end justify-between mb-16">
-            <h2 className="font-serif text-4xl md:text-5xl text-[#1C1C1C]">Selected Works</h2>
+            <h2 className="font-serif md:text-5xl text-[#1C1C1C] font-normal text-[45px]">Selected Works</h2>
             <Link href="/collection" className="group flex items-center space-x-2 text-sm tracking-widest uppercase text-[#1C1C1C]/60 hover:text-[#1C1C1C] transition-colors mt-6 md:mt-0">
               <span>View Collection</span>
               <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
