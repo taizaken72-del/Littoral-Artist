@@ -25,6 +25,7 @@ import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "@assets/FullSizeRender_3_1777850943680.jpeg";
 import alt6 from "../assets/alt-6.jpg";
 import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
+import alt8 from "@assets/FullSizeRender_copy_4_1777851336057.jpeg";
 import alt10 from "@assets/FullSizeRender_5_1777850374601.jpeg";
 
 export const artworks: Artwork[] = [
@@ -79,9 +80,10 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-viii",
-    title: "Littoral VIII",
+    title: "North Siargao",
     medium: "Burl wood and ocean epoxy resin",
-    images: [gallery8],
+    dimensions: "24.5×16.5 inches",
+    images: [gallery8, alt8],
   },
   {
     id: "littoral-ix",
