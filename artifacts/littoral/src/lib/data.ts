@@ -25,6 +25,7 @@ import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "../assets/alt-5.jpg";
 import alt6 from "../assets/alt-6.jpg";
 import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
+import alt10 from "@assets/FullSizeRender_5_1777850374601.jpeg";
 
 export const artworks: Artwork[] = [
   {
@@ -88,8 +89,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-x",
-    title: "Littoral X",
+    title: "Cenote",
     medium: "Burl wood and sage epoxy resin",
-    images: [gallery10],
+    dimensions: "32×11.5 inches",
+    images: [gallery10, alt10],
   },
 ];
