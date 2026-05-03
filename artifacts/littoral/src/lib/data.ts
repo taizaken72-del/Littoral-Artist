@@ -20,7 +20,7 @@ import gallery10 from "../assets/gallery-10.jpg";
 import alt1 from "../assets/alt-1.jpg";
 import alt2 from "../assets/alt-2.jpg";
 import alt3 from "../assets/alt-3.jpg";
-import alt4 from "../assets/alt-4.jpg";
+import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "../assets/alt-5.jpg";
 import alt6 from "../assets/alt-6.jpg";
 
