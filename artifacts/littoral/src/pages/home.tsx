@@ -40,7 +40,7 @@ export default function Home() {
               <Link href={`/collection/${artwork.id}`} className="group block cursor-pointer">
                 <div className="overflow-hidden aspect-[3/4] mb-6 bg-[#EAE3D9]">
                   <img
-                    src={artwork.image}
+                    src={artwork.images[0]}
                     alt={artwork.title}
                     className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
                   />
