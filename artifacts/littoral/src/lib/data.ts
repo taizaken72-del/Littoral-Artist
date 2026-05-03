@@ -90,7 +90,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-ix",
-    title: "Glacier Rip",
+    title: "Glacier Rift",
     medium: "Live edge wood and teal epoxy resin",
     dimensions: "47×11 inches",
     images: [gallery9, alt9],
