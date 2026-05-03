@@ -17,45 +17,52 @@ import gallery8 from "../assets/gallery-8.jpg";
 import gallery9 from "../assets/gallery-9.jpg";
 import gallery10 from "../assets/gallery-10.jpg";
 
+import alt1 from "../assets/alt-1.jpg";
+import alt2 from "../assets/alt-2.jpg";
+import alt3 from "../assets/alt-3.jpg";
+import alt4 from "../assets/alt-4.jpg";
+import alt5 from "../assets/alt-5.jpg";
+import alt6 from "../assets/alt-6.jpg";
+
 export const artworks: Artwork[] = [
   {
     id: "littoral-i",
     title: "Littoral I",
     medium: "Live edge wood and black epoxy resin",
-    images: [gallery1],
+    images: [gallery1, alt1],
     featured: true,
   },
   {
     id: "littoral-ii",
     title: "Littoral II",
     medium: "Burl wood and ocean epoxy resin",
-    images: [gallery2],
+    images: [gallery2, alt2],
     featured: true,
   },
   {
     id: "littoral-iii",
     title: "Littoral III",
     medium: "Live edge slab and teal epoxy resin",
-    images: [gallery3],
+    images: [gallery3, alt3],
     featured: true,
   },
   {
     id: "littoral-iv",
     title: "Littoral IV",
     medium: "Live edge wood and teal epoxy resin",
-    images: [gallery4],
+    images: [gallery4, alt4],
   },
   {
     id: "littoral-v",
     title: "Littoral V",
     medium: "Olive slab and ocean epoxy resin",
-    images: [gallery5],
+    images: [gallery5, alt5],
   },
   {
     id: "littoral-vi",
     title: "Littoral VI",
     medium: "Wood slab and sage epoxy resin",
-    images: [gallery6],
+    images: [gallery6, alt6],
   },
   {
     id: "littoral-vii",
