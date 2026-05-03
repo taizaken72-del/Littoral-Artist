@@ -19,7 +19,7 @@ import gallery9 from "../assets/gallery-9.jpg";
 import gallery10 from "../assets/gallery-10.jpg";
 
 import alt1 from "@assets/FullSizeRender_4_1777849669130.jpeg";
-import alt2 from "../assets/alt-2.jpg";
+import alt2 from "@assets/FullSizeRender_2_1777850581229.jpeg";
 import alt3 from "../assets/alt-3.jpg";
 import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "../assets/alt-5.jpg";
@@ -38,8 +38,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-ii",
-    title: "Littoral II",
+    title: "My Blue Heaven",
     medium: "Burl wood and ocean epoxy resin",
+    dimensions: "16.40×6.40 inches",
     images: [gallery2, alt2],
     featured: true,
   },
