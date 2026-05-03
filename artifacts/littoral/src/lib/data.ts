@@ -22,7 +22,7 @@ import alt1 from "@assets/FullSizeRender_4_1777849669130.jpeg";
 import alt2 from "@assets/FullSizeRender_2_1777850581229.jpeg";
 import alt3 from "../assets/alt-3.jpg";
 import alt4 from "../assets/littoral-iv-b.jpg";
-import alt5 from "../assets/alt-5.jpg";
+import alt5 from "@assets/FullSizeRender_3_1777850943680.jpeg";
 import alt6 from "../assets/alt-6.jpg";
 import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
 import alt10 from "@assets/FullSizeRender_5_1777850374601.jpeg";
@@ -59,8 +59,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-v",
-    title: "Littoral V",
+    title: "The Cliffs of Barbuda",
     medium: "Olive slab and ocean epoxy resin",
+    dimensions: "46×25 inches",
     images: [gallery5, alt5],
   },
   {
