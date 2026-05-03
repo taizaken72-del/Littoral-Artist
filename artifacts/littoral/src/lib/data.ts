@@ -24,6 +24,7 @@ import alt3 from "../assets/alt-3.jpg";
 import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "../assets/alt-5.jpg";
 import alt6 from "../assets/alt-6.jpg";
+import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
 
 export const artworks: Artwork[] = [
   {
@@ -68,9 +69,10 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-vii",
-    title: "Littoral VII",
+    title: "Barbuda Coast",
     medium: "Live edge wood and ocean epoxy resin",
-    images: [gallery7],
+    dimensions: "38.5×9.5 inches",
+    images: [gallery7, alt7],
   },
   {
     id: "littoral-viii",
