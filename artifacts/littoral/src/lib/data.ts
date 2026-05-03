@@ -26,6 +26,7 @@ import alt5 from "@assets/FullSizeRender_3_1777850943680.jpeg";
 import alt6 from "@assets/FullSizeRender_copy_2_1777852017865.jpeg";
 import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
 import alt8 from "@assets/FullSizeRender_copy_4_1777851336057.jpeg";
+import alt9 from "@assets/FullSizeRender_copy_5_1777852368646.jpeg";
 import alt10 from "@assets/FullSizeRender_5_1777850374601.jpeg";
 
 export const artworks: Artwork[] = [
@@ -89,9 +90,10 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-ix",
-    title: "Littoral IX",
+    title: "Glacier Rip",
     medium: "Live edge wood and teal epoxy resin",
-    images: [gallery9],
+    dimensions: "47×11 inches",
+    images: [gallery9, alt9],
   },
   {
     id: "littoral-x",
