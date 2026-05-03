@@ -20,7 +20,7 @@ import gallery10 from "../assets/gallery-10.jpg";
 
 import alt1 from "@assets/FullSizeRender_4_1777849669130.jpeg";
 import alt2 from "@assets/FullSizeRender_2_1777850581229.jpeg";
-import alt3 from "../assets/alt-3.jpg";
+import alt3 from "@assets/FullSizeRender_copy_1777851676667.jpeg";
 import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "@assets/FullSizeRender_3_1777850943680.jpeg";
 import alt6 from "../assets/alt-6.jpg";
@@ -47,8 +47,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-iii",
-    title: "Littoral III",
+    title: "Grateful Island",
     medium: "Live edge slab and teal epoxy resin",
+    dimensions: "26.5×21.5 inches",
     images: [gallery3, alt3],
     featured: true,
   },
