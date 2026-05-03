@@ -6,37 +6,79 @@ export interface Artwork {
   featured?: boolean;
 }
 
-import artwork1 from "../assets/real-artwork-1.jpg";
-import artwork2 from "../assets/real-artwork-2.jpg";
-import artwork3 from "../assets/real-artwork-3.png";
-import artwork4 from "../assets/real-artwork-4.jpg";
+import gallery1 from "../assets/gallery-1.jpg";
+import gallery2 from "../assets/gallery-2.jpg";
+import gallery3 from "../assets/gallery-3.jpg";
+import gallery4 from "../assets/gallery-4.jpg";
+import gallery5 from "../assets/gallery-5.jpg";
+import gallery6 from "../assets/gallery-6.jpg";
+import gallery7 from "../assets/gallery-7.jpg";
+import gallery8 from "../assets/gallery-8.jpg";
+import gallery9 from "../assets/gallery-9.jpg";
+import gallery10 from "../assets/gallery-10.jpg";
 
 export const artworks: Artwork[] = [
   {
     id: "littoral-i",
     title: "Littoral I",
-    medium: "Burl wood and epoxy resin",
-    image: artwork1,
+    medium: "Live edge wood and black epoxy resin",
+    image: gallery1,
     featured: true,
   },
   {
     id: "littoral-ii",
     title: "Littoral II",
-    medium: "Live edge wood and epoxy resin",
-    image: artwork2,
+    medium: "Burl wood and ocean epoxy resin",
+    image: gallery2,
     featured: true,
   },
   {
     id: "littoral-iii",
     title: "Littoral III",
-    medium: "Burl wood and epoxy resin",
-    image: artwork3,
+    medium: "Live edge slab and teal epoxy resin",
+    image: gallery3,
     featured: true,
   },
   {
     id: "littoral-iv",
     title: "Littoral IV",
-    medium: "Live edge wood and epoxy resin",
-    image: artwork4,
+    medium: "Live edge wood and teal epoxy resin",
+    image: gallery4,
+  },
+  {
+    id: "littoral-v",
+    title: "Littoral V",
+    medium: "Olive slab and ocean epoxy resin",
+    image: gallery5,
+  },
+  {
+    id: "littoral-vi",
+    title: "Littoral VI",
+    medium: "Wood slab and sage epoxy resin",
+    image: gallery6,
+  },
+  {
+    id: "littoral-vii",
+    title: "Littoral VII",
+    medium: "Live edge wood and ocean epoxy resin",
+    image: gallery7,
+  },
+  {
+    id: "littoral-viii",
+    title: "Littoral VIII",
+    medium: "Burl wood and ocean epoxy resin",
+    image: gallery8,
+  },
+  {
+    id: "littoral-ix",
+    title: "Littoral IX",
+    medium: "Live edge wood and teal epoxy resin",
+    image: gallery9,
+  },
+  {
+    id: "littoral-x",
+    title: "Littoral X",
+    medium: "Burl wood and sage epoxy resin",
+    image: gallery10,
   },
 ];
