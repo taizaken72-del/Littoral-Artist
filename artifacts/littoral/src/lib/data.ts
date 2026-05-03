@@ -23,7 +23,7 @@ import alt2 from "@assets/FullSizeRender_2_1777850581229.jpeg";
 import alt3 from "@assets/FullSizeRender_copy_1777851676667.jpeg";
 import alt4 from "../assets/littoral-iv-b.jpg";
 import alt5 from "@assets/FullSizeRender_3_1777850943680.jpeg";
-import alt6 from "../assets/alt-6.jpg";
+import alt6 from "@assets/FullSizeRender_copy_2_1777852017865.jpeg";
 import alt7 from "@assets/FullSizeRender_copy_3_1777850013226.jpeg";
 import alt8 from "@assets/FullSizeRender_copy_4_1777851336057.jpeg";
 import alt10 from "@assets/FullSizeRender_5_1777850374601.jpeg";
@@ -68,8 +68,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-vi",
-    title: "Littoral VI",
+    title: "Sandy Spit",
     medium: "Wood slab and sage epoxy resin",
+    dimensions: "47×20 inches",
     images: [gallery6, alt6],
   },
   {
