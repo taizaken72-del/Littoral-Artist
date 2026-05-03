@@ -119,6 +119,12 @@ export default function ArtworkDetail({ params }: { params: { id: string } }) {
               <p className="text-xs tracking-widest uppercase text-[#B8C0C2] mb-1">Medium</p>
               <p className="text-[#1C1C1C]">{artwork.medium}</p>
             </div>
+            {artwork.dimensions && (
+              <div>
+                <p className="text-xs tracking-widest uppercase text-[#B8C0C2] mb-1">Dimensions</p>
+                <p className="text-[#1C1C1C]">{artwork.dimensions}</p>
+              </div>
+            )}
             <div className="pt-4">
               <p className="text-sm tracking-widest uppercase text-[#1C1C1C]">Available by inquiry</p>
             </div>

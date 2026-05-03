@@ -2,6 +2,7 @@ export interface Artwork {
   id: string;
   title: string;
   medium: string;
+  dimensions?: string;
   images: string[];
   featured?: boolean;
 }
@@ -17,7 +18,7 @@ import gallery8 from "../assets/gallery-8.jpg";
 import gallery9 from "../assets/gallery-9.jpg";
 import gallery10 from "../assets/gallery-10.jpg";
 
-import alt1 from "../assets/alt-1.jpg";
+import alt1 from "@assets/ChatGPT_Image_May_3,_2026,_02_58_33_PM_1777849236738.png";
 import alt2 from "../assets/alt-2.jpg";
 import alt3 from "../assets/alt-3.jpg";
 import alt4 from "../assets/littoral-iv-b.jpg";
@@ -27,8 +28,9 @@ import alt6 from "../assets/alt-6.jpg";
 export const artworks: Artwork[] = [
   {
     id: "littoral-i",
-    title: "Littoral I",
+    title: "Eagle River",
     medium: "Live edge wood and black epoxy resin",
+    dimensions: "23.75×8 inches",
     images: [gallery1, alt1],
     featured: true,
   },
