@@ -25,8 +25,7 @@ export default function Collection() {
                 />
               </div>
               <h3 className="font-serif text-2xl text-[#1C1C1C] mb-2">{artwork.title}</h3>
-              <p className="text-sm text-[#B8C0C2] mb-1">{artwork.medium}</p>
-              <p className="text-xs text-[#B8C0C2] mb-4">{artwork.dimensions}</p>
+              <p className="text-sm text-[#B8C0C2] mb-4">{artwork.medium}</p>
               <p className="text-sm tracking-widest uppercase text-[#BFA37A] opacity-0 group-hover:opacity-100 transition-opacity">Available by inquiry</p>
             </Link>
           </FadeIn>
