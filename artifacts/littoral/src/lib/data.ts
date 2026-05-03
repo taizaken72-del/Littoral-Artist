@@ -56,8 +56,9 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-iv",
-    title: "Littoral IV",
+    title: "The Baths",
     medium: "Live edge wood and teal epoxy resin",
+    dimensions: "28.75×12 inches",
     images: [gallery4, alt4],
   },
   {
