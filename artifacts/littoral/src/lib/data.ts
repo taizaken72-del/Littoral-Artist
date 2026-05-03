@@ -47,7 +47,7 @@ export const artworks: Artwork[] = [
   },
   {
     id: "littoral-iii",
-    title: "Grateful Island",
+    title: "Gratful Island",
     medium: "Live edge slab and teal epoxy resin",
     dimensions: "26.5×21.5 inches",
     images: [gallery3, alt3],
