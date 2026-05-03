@@ -8,10 +8,8 @@ export interface Artwork {
 
 import artwork1 from "../assets/real-artwork-1.jpg";
 import artwork2 from "../assets/real-artwork-2.jpg";
-import artwork3 from "../assets/real-artwork-3.jpg";
+import artwork3 from "../assets/real-artwork-3.png";
 import artwork4 from "../assets/real-artwork-4.jpg";
-import artwork5 from "../assets/real-artwork-5.jpg";
-import artwork6 from "../assets/real-artwork-6.jpg";
 
 export const artworks: Artwork[] = [
   {
@@ -33,24 +31,12 @@ export const artworks: Artwork[] = [
     title: "Littoral III",
     medium: "Burl wood and epoxy resin",
     image: artwork3,
+    featured: true,
   },
   {
     id: "littoral-iv",
     title: "Littoral IV",
     medium: "Live edge wood and epoxy resin",
     image: artwork4,
-    featured: true,
-  },
-  {
-    id: "littoral-v",
-    title: "Littoral V",
-    medium: "Burl wood and epoxy resin",
-    image: artwork5,
-  },
-  {
-    id: "littoral-vi",
-    title: "Littoral VI",
-    medium: "Live edge wood and epoxy resin",
-    image: artwork6,
   },
 ];
