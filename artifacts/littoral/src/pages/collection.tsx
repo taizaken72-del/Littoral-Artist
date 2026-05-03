@@ -4,7 +4,7 @@ import { artworks } from "@/lib/data";
 
 export default function Collection() {
   return (
-    <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-16 max-w-[1600px] mx-auto">
+    <div className="w-full min-h-screen pt-32 pb-24 px-8 md:px-16 lg:px-24">
       <FadeIn className="mb-20 text-center md:text-left">
         <h1 className="font-serif text-5xl md:text-6xl text-[#1C1C1C] mb-6">Collection</h1>
         <p className="font-sans text-lg text-[#6B7280] max-w-xl">
@@ -12,14 +12,14 @@ export default function Collection() {
         </p>
       </FadeIn>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-24">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-20">
         {artworks.map((artwork, i) => (
-          <FadeIn key={artwork.id} delay={i * 0.1}>
+          <FadeIn key={artwork.id} delay={i * 0.07}>
             <Link href={`/collection/${artwork.id}`} className="group block cursor-pointer">
               <div className="overflow-hidden aspect-[4/5] mb-6 bg-[#EAE3D9]">
-                <img 
-                  src={artwork.image} 
-                  alt={artwork.title} 
+                <img
+                  src={artwork.image}
+                  alt={artwork.title}
                   className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
                   loading="lazy"
                 />

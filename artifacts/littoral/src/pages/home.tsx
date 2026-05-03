@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="w-full flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#183C3F] text-[#F8F6F2]">
+      <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#183C3F] text-[#F8F6F2]">
         <div className="absolute inset-0 z-0 bg-[#1C2A2E]"></div>
         <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4" duration={1.2}>
           <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] mb-12" style={{ mixBlendMode: "screen" }} />
@@ -22,7 +22,7 @@ export default function Home() {
         </FadeIn>
       </section>
       {/* Featured Works */}
-      <section className="py-32 px-6 md:px-16 max-w-screen-2xl mx-auto w-full">
+      <section className="py-32 px-8 md:px-16 lg:px-24 w-full">
         <FadeIn>
           <div className="flex flex-col md:flex-row items-end justify-between mb-16">
             <h2 className="font-serif text-4xl md:text-5xl text-[#1C1C1C]">Selected Works</h2>
@@ -32,15 +32,15 @@ export default function Home() {
             </Link>
           </div>
         </FadeIn>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {featured.map((artwork, i) => (
             <FadeIn key={artwork.id} delay={i * 0.15}>
               <Link href={`/collection/${artwork.id}`} className="group block cursor-pointer">
                 <div className="overflow-hidden aspect-[3/4] mb-6 bg-[#EAE3D9]">
-                  <img 
-                    src={artwork.image} 
-                    alt={artwork.title} 
+                  <img
+                    src={artwork.image}
+                    alt={artwork.title}
                     className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
                   />
                 </div>
@@ -53,7 +53,7 @@ export default function Home() {
         </div>
       </section>
       {/* Philosophy Quote */}
-      <section className="py-32 bg-[#EAE3D9] flex items-center justify-center px-6 text-center">
+      <section className="py-32 bg-[#EAE3D9] flex items-center justify-center px-8 text-center w-full">
         <FadeIn className="max-w-4xl mx-auto">
           <p className="font-serif text-2xl md:text-[2.15rem] leading-relaxed text-[#1C1C1C] opacity-90">
             "Littoral exists in the space where elements converge —
@@ -66,7 +66,7 @@ export default function Home() {
         </FadeIn>
       </section>
       {/* Story Section */}
-      <section className="py-32 px-6 md:px-16 max-w-screen-xl mx-auto w-full text-center">
+      <section className="py-32 px-8 md:px-16 lg:px-24 w-full text-center">
         <FadeIn>
           <p className="font-serif text-lg md:text-xl text-[#1C1C1C]/70 max-w-2xl mx-auto leading-relaxed">
             A quiet exploration of contrast and balance —
@@ -80,7 +80,7 @@ export default function Home() {
         </FadeIn>
       </section>
       {/* Collector CTA + Footer */}
-      <section className="py-32 pb-16 bg-[#1C1C1C] text-[#F8F6F2] flex flex-col items-center justify-center px-6 text-center">
+      <section className="py-32 pb-16 bg-[#1C1C1C] text-[#F8F6F2] w-full flex flex-col items-center justify-center px-8 text-center">
         <FadeIn className="max-w-2xl mx-auto flex flex-col items-center">
           <p className="font-sans text-[0.825rem] tracking-[0.3em] uppercase text-white/70 font-light mb-12">For private collectors and curated spaces.</p>
           <Link href="/viewing" className="inline-block border border-[#BFA37A] text-[#BFA37A] px-10 py-4 text-sm tracking-[0.2em] uppercase hover:bg-[#BFA37A] hover:text-[#1C1C1C] transition-colors">

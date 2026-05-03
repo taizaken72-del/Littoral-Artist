@@ -13,7 +13,7 @@ export default function ArtworkDetail({ params }: { params: { id: string } }) {
   }
 
   return (
-    <div className="w-full min-h-screen pt-32 pb-24 px-6 md:px-16 max-w-[1600px] mx-auto flex flex-col">
+    <div className="w-full min-h-screen pt-32 pb-24 px-8 md:px-16 lg:px-24 flex flex-col">
       <FadeIn className="mb-12">
         <Link href="/collection" className="inline-flex items-center space-x-2 text-sm tracking-widest uppercase text-[#B8C0C2] hover:text-[#1C1C1C] transition-colors">
           <ArrowLeft className="w-4 h-4" />
@@ -24,9 +24,9 @@ export default function ArtworkDetail({ params }: { params: { id: string } }) {
       <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
         <FadeIn className="w-full lg:w-2/3" delay={0.1}>
           <div className="bg-[#EAE3D9] w-full">
-            <img 
-              src={artwork.image} 
-              alt={artwork.title} 
+            <img
+              src={artwork.image}
+              alt={artwork.title}
               className="w-full h-auto object-cover"
             />
           </div>
@@ -34,7 +34,7 @@ export default function ArtworkDetail({ params }: { params: { id: string } }) {
 
         <FadeIn className="w-full lg:w-1/3 lg:sticky lg:top-40" delay={0.2}>
           <h1 className="font-serif text-4xl md:text-5xl text-[#1C1C1C] mb-6">{artwork.title}</h1>
-          
+
           <div className="space-y-4 mb-12 border-t border-b border-[#EAE3D9] py-8">
             <div>
               <p className="text-xs tracking-widest uppercase text-[#B8C0C2] mb-1">Medium</p>
