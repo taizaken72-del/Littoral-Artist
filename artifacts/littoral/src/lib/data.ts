@@ -18,7 +18,7 @@ import gallery8 from "../assets/gallery-8.jpg";
 import gallery9 from "../assets/gallery-9.jpg";
 import gallery10 from "../assets/gallery-10.jpg";
 
-import alt1 from "@assets/ChatGPT_Image_May_3,_2026,_02_58_33_PM_1777849236738.png";
+import alt1 from "@assets/FullSizeRender_4_1777849669130.jpeg";
 import alt2 from "../assets/alt-2.jpg";
 import alt3 from "../assets/alt-3.jpg";
 import alt4 from "../assets/littoral-iv-b.jpg";
