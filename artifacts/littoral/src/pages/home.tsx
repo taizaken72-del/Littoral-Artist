@@ -6,7 +6,8 @@ import { artworks } from "@/lib/data";
 import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
 
 export default function Home() {
-  const featured = artworks.filter((a) => a.featured).slice(0, 3);
+  const selectedIds = ["littoral-iv", "littoral-vi", "littoral-vii"];
+  const featured = selectedIds.map((id) => artworks.find((a) => a.id === id)!).filter(Boolean);
 
   return (
     <div className="w-full flex flex-col min-h-screen">
