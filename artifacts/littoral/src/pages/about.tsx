@@ -1,5 +1,5 @@
 import FadeIn from "@/components/FadeIn";
-import artistPortrait from "@assets/4104F469-E607-4BDA-97BD-F1D97A035EF8_1777930940449.PNG";
+import artistPortrait from "@assets/4104F469-E607-4BDA-97BD-F1D97A035EF8_1777931082824.PNG";
 
 export default function About() {
   return (
@@ -29,7 +29,7 @@ export default function About() {
             <img
               src={artistPortrait}
               alt="Jonathan Greenberg"
-              className="w-full h-full object-cover grayscale opacity-90"
+              className="w-full h-full object-cover"
             />
           </div>
         </FadeIn>
