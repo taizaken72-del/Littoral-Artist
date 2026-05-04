@@ -1,5 +1,5 @@
 import FadeIn from "@/components/FadeIn";
-import artistPortrait from "@/assets/artist-portrait.png";
+import artistPortrait from "@assets/4104F469-E607-4BDA-97BD-F1D97A035EF8_1777930940449.PNG";
 
 export default function About() {
   return (
