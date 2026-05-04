@@ -1,3 +1,5 @@
+import { Mail } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 import FadeIn from "@/components/FadeIn";
 import artistPortrait from "@assets/4104F469-E607-4BDA-97BD-F1D97A035EF8_1777931082824.PNG";
 
@@ -34,6 +36,15 @@ export default function About() {
           </div>
         </FadeIn>
 
+      </div>
+
+      <div className="mt-32 py-12 border-t border-[#EAE3D9] flex items-center justify-center gap-8">
+        <a href="mailto:romi@nosaraart.com" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+          <Mail className="w-5 h-5" />
+        </a>
+        <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+          <SiInstagram className="w-5 h-5" />
+        </a>
       </div>
     </div>
   );
