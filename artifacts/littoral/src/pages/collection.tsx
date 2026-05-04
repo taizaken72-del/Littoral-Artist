@@ -37,10 +37,10 @@ export default function Collection() {
       </div>
 
       <div className="mt-32 py-12 border-t border-[#EAE3D9] flex items-center justify-center gap-8">
-        <a href="mailto:romi@nosaraart.com" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+        <a href="mailto:romi@nosaraart.com" className="text-[#1C1C1C] hover:opacity-60 transition-opacity">
           <Mail className="w-5 h-5" />
         </a>
-        <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="text-[#1C1C1C]/40 hover:text-[#1C1C1C] transition-colors">
+        <a href="https://www.instagram.com/nosaraart?igsh=MWFxYmR3dm1teXI0cQ==" target="_blank" rel="noopener noreferrer" className="text-[#1C1C1C] hover:opacity-60 transition-opacity">
           <SiInstagram className="w-5 h-5" />
         </a>
       </div>
