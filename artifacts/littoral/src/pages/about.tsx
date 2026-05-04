@@ -25,7 +25,7 @@ export default function About() {
         </FadeIn>
 
         <FadeIn className="w-full lg:w-1/2 order-1 lg:order-2" delay={0.2}>
-          <div className="aspect-[3/4] w-full bg-[#EAE3D9] overflow-hidden">
+          <div className="aspect-[3/4] w-full bg-[#EAE3D9] overflow-hidden scale-110 origin-center">
             <img
               src={artistPortrait}
               alt="Jonathan Greenberg"
