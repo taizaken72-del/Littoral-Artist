@@ -53,7 +53,7 @@ export default function IntroOverlay() {
     const runCycle = () => {
       setShowLogo(false);
       const v = videoRef.current;
-      if (v) {
+      if (v && !videoError) {
         try {
           v.currentTime = 0;
           v.play().catch(() => {});
