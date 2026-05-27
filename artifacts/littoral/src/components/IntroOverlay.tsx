@@ -144,12 +144,11 @@ void main() {
 }`;
 
 export default function IntroOverlay() {
-  const alreadySeen =
-    typeof sessionStorage !== "undefined" && !!sessionStorage.getItem(STORAGE_KEY);
-
-  const [visible, setVisible] = useState(!alreadySeen);
+  // ─── TESTING: always show regardless of sessionStorage ───
+  const [visible, setVisible] = useState(true);
   const [showLogo, setShowLogo] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0);
+  const [webglActive, setWebglActive] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const dismiss = useCallback(() => {
@@ -170,17 +169,23 @@ export default function IntroOverlay() {
     let animFrame: number;
     const t0 = performance.now();
 
-    // Check WebGL availability before creating renderer
+    // Check WebGL availability — if unavailable use CSS fallback (canvas hidden)
     const testCanvas = document.createElement("canvas");
-    const gl = testCanvas.getContext("webgl2") ?? testCanvas.getContext("webgl");
-    if (!gl) {
-      clearTimeout(fadeIn);
-      sessionStorage.setItem(STORAGE_KEY, "1");
-      setVisible(false);
+    const glTest = testCanvas.getContext("webgl2") ?? testCanvas.getContext("webgl");
+    if (!glTest) {
+      // No WebGL: CSS-only mode — canvas stays hidden, overlay still shows
+      setWebglActive(false);
       return;
     }
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    setWebglActive(true);
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    } catch {
+      setWebglActive(false);
+      return;
+    }
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.autoClear = false;
@@ -329,76 +334,169 @@ export default function IntroOverlay() {
   if (!visible) return null;
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9999,
-        background: "#000",
-        opacity: overlayOpacity,
-        transition: "opacity 0.95s ease-in-out",
-        pointerEvents: overlayOpacity < 0.05 ? "none" : "auto",
-      }}
-    >
-      <canvas
-        ref={canvasRef}
-        style={{ display: "block", width: "100%", height: "100%", position: "absolute", inset: 0 }}
-      />
-
-      {/* Logo */}
+    <>
+      {/* ── DEBUG LABEL — always visible when mounted ── */}
       <div
         style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          position: "fixed",
+          bottom: 12,
+          left: 12,
+          zIndex: 10001,
+          background: "rgba(255,50,50,0.85)",
+          color: "#fff",
+          fontSize: 11,
+          fontFamily: "monospace",
+          padding: "4px 10px",
+          borderRadius: 4,
           pointerEvents: "none",
-          opacity: showLogo ? 1 : 0,
-          transition: "opacity 1.1s ease-in-out",
+          letterSpacing: "0.05em",
         }}
       >
-        <img
-          src={logoPath}
-          alt="LITTORAL"
-          style={{
-            width: "min(420px, 62vw)",
-            mixBlendMode: "screen",
-            filter: "brightness(0) invert(1) drop-shadow(0 0 24px rgba(100,200,255,0.45))",
-          }}
-        />
+        INTRO ACTIVE · WebGL: {webglActive ? "✓ ON" : "✗ CSS fallback"}
       </div>
 
-      {/* Skip Intro */}
-      <button
-        onClick={dismiss}
+      <div
         style={{
-          position: "absolute",
-          top: 24,
-          right: 24,
-          background: "transparent",
-          border: "1px solid rgba(255,255,255,0.30)",
-          color: "rgba(255,255,255,0.60)",
-          padding: "7px 18px",
-          fontSize: 10,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          fontFamily: "sans-serif",
-          cursor: "pointer",
-          transition: "color 0.2s, border-color 0.2s",
-          zIndex: 1,
-        }}
-        onMouseEnter={e => {
-          (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,1)";
-          (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.7)";
-        }}
-        onMouseLeave={e => {
-          (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.60)";
-          (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.30)";
+          position: "fixed",
+          inset: 0,
+          zIndex: 9999,
+          opacity: overlayOpacity,
+          transition: "opacity 0.95s ease-in-out",
+          pointerEvents: overlayOpacity < 0.05 ? "none" : "auto",
+          /* CSS fallback background — always present, WebGL canvas sits on top */
+          background: webglActive
+            ? "#000"
+            : "radial-gradient(ellipse at 50% 30%, #082840 0%, #041520 55%, #010810 100%)",
         }}
       >
-        Skip Intro
-      </button>
-    </div>
+        {/* WebGL canvas — hidden when WebGL unavailable */}
+        <canvas
+          ref={canvasRef}
+          style={{
+            display: "block",
+            width: "100%",
+            height: "100%",
+            position: "absolute",
+            inset: 0,
+            opacity: webglActive ? 1 : 0,
+          }}
+        />
+
+        {/* CSS-only animated caustic shimmer — shows when WebGL unavailable */}
+        {!webglActive && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              overflow: "hidden",
+              background:
+                "radial-gradient(ellipse at 50% 20%, #0d4a6e 0%, #041520 60%, #010810 100%)",
+            }}
+          >
+            {/* animated shimmer rings */}
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  position: "absolute",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(100,200,255,0.12)",
+                  width: `${220 + i * 120}px`,
+                  height: `${120 + i * 70}px`,
+                  left: "50%",
+                  top: "28%",
+                  transform: "translate(-50%,-50%)",
+                  animation: `shimmerRing ${3.5 + i * 0.6}s ease-in-out infinite alternate`,
+                  animationDelay: `${i * 0.4}s`,
+                }}
+              />
+            ))}
+            {/* light rays */}
+            {[...Array(5)].map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: `${20 + i * 15}%`,
+                  width: "1px",
+                  height: "60%",
+                  background:
+                    "linear-gradient(to bottom, rgba(100,200,255,0.18), transparent)",
+                  animation: `sway ${4 + i * 0.8}s ease-in-out infinite alternate`,
+                  animationDelay: `${i * 0.5}s`,
+                  transformOrigin: "top center",
+                }}
+              />
+            ))}
+            <style>{`
+              @keyframes shimmerRing {
+                from { opacity: 0.4; transform: translate(-50%,-50%) scaleX(1); }
+                to   { opacity: 0.9; transform: translate(-50%,-50%) scaleX(1.08); }
+              }
+              @keyframes sway {
+                from { transform: rotate(-6deg); opacity: 0.5; }
+                to   { transform: rotate(6deg);  opacity: 1; }
+              }
+            `}</style>
+          </div>
+        )}
+
+        {/* Logo */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            pointerEvents: "none",
+            opacity: showLogo ? 1 : 0,
+            transition: "opacity 1.1s ease-in-out",
+          }}
+        >
+          <img
+            src={logoPath}
+            alt="LITTORAL"
+            style={{
+              width: "min(420px, 62vw)",
+              mixBlendMode: "screen",
+              filter: "brightness(0) invert(1) drop-shadow(0 0 24px rgba(100,200,255,0.45))",
+            }}
+          />
+        </div>
+
+        {/* Skip Intro */}
+        <button
+          onClick={dismiss}
+          style={{
+            position: "absolute",
+            top: 24,
+            right: 24,
+            background: "transparent",
+            border: "1px solid rgba(255,255,255,0.30)",
+            color: "rgba(255,255,255,0.60)",
+            padding: "7px 18px",
+            fontSize: 10,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            fontFamily: "sans-serif",
+            cursor: "pointer",
+            transition: "color 0.2s, border-color 0.2s",
+            zIndex: 1,
+          }}
+          onMouseEnter={e => {
+            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,1)";
+            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.7)";
+          }}
+          onMouseLeave={e => {
+            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.60)";
+            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.30)";
+          }}
+        >
+          Skip Intro
+        </button>
+      </div>
+    </>
   );
 }
