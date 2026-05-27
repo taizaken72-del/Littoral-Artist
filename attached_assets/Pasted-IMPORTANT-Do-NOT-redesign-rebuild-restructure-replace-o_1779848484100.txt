@@ -1,0 +1,36 @@
+IMPORTANT: Do NOT redesign, rebuild, restructure, replace, or modify any part of the existing website. Do NOT change the layout, typography, colors, navigation, spacing, buttons, content, logo design, branding, page structure, responsiveness, links, sections, animations already present, or any existing functionality. The current website design must remain 100% identical before and after this task.
+
+Your ONLY job is to add a premium cinematic intro sequence that appears on top of the existing homepage when the site first loads.
+
+Create a full-screen intro overlay that covers the website temporarily and then disappears to reveal the current homepage exactly as it already exists.
+
+Intro sequence:
+1. Ocean wave breaks naturally onto sand.
+2. Camera smoothly travels through the water surface.
+3. Camera dives underwater.
+4. Underwater environment contains realistic bubbles, floating particles, soft caustic light rays, depth, and cinematic motion.
+5. The existing LITTORAL logo appears elegantly in the center of the screen.
+6. Logo remains visible briefly.
+7. Intro smoothly fades away.
+8. Existing homepage becomes visible exactly as it currently is.
+
+Requirements:
+- Existing website must remain completely unchanged.
+- Intro must be an overlay above the current website using a very high z-index.
+- No modifications to homepage layout or content.
+- No changes to navigation.
+- No changes to fonts.
+- No changes to colors.
+- No changes to spacing.
+- No changes to responsiveness.
+- No changes to branding.
+- No changes to any existing code unless absolutely necessary to inject the intro overlay.
+- Add a Skip Intro button.
+- Intro should only play once per visitor using sessionStorage.
+- Duration approximately 4–6 seconds.
+- Smooth cinematic transitions with no flashing or abrupt cuts.
+- Performance optimized for desktop and mobile.
+- Use realistic visuals and motion rather than simple basic shapes.
+- If true video generation is unavailable, create the most realistic video-like experience possible using canvas, WebGL, Three.js, shaders, particles, and advanced animation techniques.
+
+Before making any edits, preserve the current website exactly as it exists. The only visible difference after implementation should be the addition of the intro sequence before the homepage appears.
