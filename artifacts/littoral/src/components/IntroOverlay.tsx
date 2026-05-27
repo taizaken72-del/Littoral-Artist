@@ -3,9 +3,9 @@ import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
 
 const STORAGE_KEY = "littoral_intro_seen";
 
-// ─── Duration (seconds) after which the overlay auto-dismisses ───────────────
-// Adjust to match the length of your video.
-const AUTO_DISMISS_S = 8;
+// ─── Loop timing (seconds) ───────────────────────────────────────────────────
+const LOGO_APPEAR_S = 2.8; // when the logo fades in after each video restart
+const LOGO_HOLD_S   = 5.0; // how long the logo stays before the cycle restarts
 
 export default function IntroOverlay() {
   // ─── TESTING: always show regardless of sessionStorage ───────────────────
@@ -28,18 +28,31 @@ export default function IntroOverlay() {
     // Fade overlay in
     const fadeInTimer = setTimeout(() => setOverlayOpacity(1), 30);
 
-    // Show logo after 2.8 s
-    const logoTimer = setTimeout(() => setShowLogo(true), 2800);
+    // ─── Looping cycle: video plays → logo appears → logo holds → restart ──
+    const CYCLE_MS = (LOGO_APPEAR_S + LOGO_HOLD_S) * 1000;
+    const timers: ReturnType<typeof setTimeout>[] = [];
 
-    // Auto-dismiss
-    const endTimer = setTimeout(dismiss, AUTO_DISMISS_S * 1000);
+    const runCycle = () => {
+      setShowLogo(false);
+      const v = videoRef.current;
+      if (v) {
+        try {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } catch {}
+      }
+      timers.push(setTimeout(() => setShowLogo(true), LOGO_APPEAR_S * 1000));
+    };
+
+    runCycle();
+    const cycleInterval = setInterval(runCycle, CYCLE_MS);
 
     return () => {
       clearTimeout(fadeInTimer);
-      clearTimeout(logoTimer);
-      clearTimeout(endTimer);
+      clearInterval(cycleInterval);
+      timers.forEach(clearTimeout);
     };
-  }, [visible, dismiss]);
+  }, [visible]);
 
   if (!visible) return null;
 
@@ -95,6 +108,7 @@ export default function IntroOverlay() {
           ref={videoRef}
           autoPlay
           muted
+          loop
           playsInline
           onError={() => setVideoError(true)}
           onCanPlay={() => setVideoError(false)}
