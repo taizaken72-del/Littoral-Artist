@@ -41,13 +41,15 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <div className="bg-[#F8F6F2] text-[#1C1C1C] min-h-screen selection:bg-[#BFA37A] selection:text-white">
+          <div className="text-[#1C1C1C] min-h-screen selection:bg-[#BFA37A] selection:text-white relative">
             <IntroOverlay />
             <ScrollToTop />
-            <Navbar />
-            <main>
-              <Router />
-            </main>
+            <div className="relative" style={{ zIndex: 10 }}>
+              <Navbar />
+              <main>
+                <Router />
+              </main>
+            </div>
           </div>
         </WouterRouter>
         <Toaster />

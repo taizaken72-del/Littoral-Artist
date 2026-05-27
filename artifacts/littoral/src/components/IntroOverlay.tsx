@@ -1,116 +1,56 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "littoral_intro_seen";
+// Persistent looping ocean video background.
+// A logo appears for ~4s on first paint then fades out; the video keeps playing forever.
+const LOGO_HOLD_MS = 4000;
+const LOGO_FADE_MS = 1200;
 
 export default function IntroOverlay() {
-  const alreadySeen =
-    typeof sessionStorage !== "undefined" && !!sessionStorage.getItem(STORAGE_KEY);
-  const [visible, setVisible] = useState(!alreadySeen);
-  const [overlayOpacity, setOverlayOpacity] = useState(0);
-  const [videoError, setVideoError] = useState(false); // optimistic; onError flips it
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const dismiss = useCallback(() => {
-    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(STORAGE_KEY, "1");
-    setOverlayOpacity(0);
-    setTimeout(() => setVisible(false), 950);
-  }, []);
+  const [videoError, setVideoError] = useState(false);
+  const [logoVisible, setLogoVisible] = useState(true);
 
   useEffect(() => {
-    if (!visible) return;
-    const fadeInTimer = setTimeout(() => setOverlayOpacity(1), 30);
-    return () => clearTimeout(fadeInTimer);
-  }, [visible]);
-
-  if (!visible) return null;
+    const t = setTimeout(() => setLogoVisible(false), LOGO_HOLD_MS);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <>
+      {/* Fixed full-viewport video background, always behind page content */}
       <div
+        aria-hidden
         style={{
           position: "fixed",
           inset: 0,
-          zIndex: 9999,
-          background: "#000",
-          opacity: overlayOpacity,
-          transition: "opacity 0.95s ease-in-out",
-          pointerEvents: overlayOpacity < 0.05 ? "none" : "auto",
+          zIndex: 0,
+          pointerEvents: "none",
+          background: "#04121c",
           overflow: "hidden",
         }}
       >
-        {/* ── VIDEO ──────────────────────────────────────────────────────────
-            Place your ocean footage at:
-              artifacts/littoral/public/intro-ocean.mp4
-
-            Vite serves the `public/` folder at the site root, so the file
-            is available at /intro-ocean.mp4 in the browser.
-
-            Recommended specs:
-              • Duration: 6–10 s
-              • Resolution: 1920×1080 (landscape) or 1080×1920 (portrait)
-              • Codec: H.264 (broadest compatibility)
-              • Audio: muted / no audio track needed
-              • Content: wave rolling onto wet sand → underwater transition
-        ────────────────────────────────────────────────────────────────── */}
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          onError={() => setVideoError(true)}
-          onCanPlay={() => setVideoError(false)}
-          preload="auto"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            display: videoError ? "none" : "block",
-            // subtle cinematic grade to mask low-res source
-            filter: "contrast(1.08) saturate(1.12) brightness(0.96)",
-          }}
-        >
-          <source src="/intro-ocean.webm" type="video/webm" />
-          <source src="/intro-ocean.mp4" type="video/mp4" />
-        </video>
-
-        {/* Fallback when no video file is present yet */}
-        {videoError && (
-          <div
+        {!videoError && (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onError={() => setVideoError(true)}
             style={{
               position: "absolute",
               inset: 0,
-              background:
-                "radial-gradient(ellipse at 50% 35%, #0d3d58 0%, #041828 50%, #010c18 100%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexDirection: "column",
-              gap: 16,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              filter: "contrast(1.08) saturate(1.12) brightness(0.96)",
             }}
           >
-            <p
-              style={{
-                color: "rgba(120,200,255,0.5)",
-                fontFamily: "sans-serif",
-                fontSize: 13,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                textAlign: "center",
-                margin: 0,
-              }}
-            >
-              Upload your ocean footage to<br />
-              <span style={{ color: "rgba(120,200,255,0.85)", fontWeight: 600 }}>
-                artifacts/littoral/public/intro-ocean.mp4
-              </span>
-            </p>
-          </div>
+            <source src="/intro-ocean.webm" type="video/webm" />
+            <source src="/intro-ocean.mp4" type="video/mp4" />
+          </video>
         )}
 
-        {/* Subtle dark vignette over the video */}
+        {/* Soft vignette over the video for cinematic depth */}
         <div
           style={{
             position: "absolute",
@@ -120,37 +60,37 @@ export default function IntroOverlay() {
             pointerEvents: "none",
           }}
         />
+      </div>
 
-        {/* Skip Intro */}
-        <button
-          onClick={dismiss}
+      {/* Opening logo flourish — 4s hold, then fades, never returns */}
+      <div
+        aria-hidden
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 50,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          pointerEvents: "none",
+          opacity: logoVisible ? 1 : 0,
+          transition: `opacity ${LOGO_FADE_MS}ms ease-in-out`,
+        }}
+      >
+        <div
           style={{
-            position: "absolute",
-            top: 24,
-            right: 24,
-            background: "transparent",
-            border: "1px solid rgba(255,255,255,0.30)",
-            color: "rgba(255,255,255,0.60)",
-            padding: "7px 18px",
-            fontSize: 10,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            fontFamily: "sans-serif",
-            cursor: "pointer",
-            transition: "color 0.2s, border-color 0.2s",
-            zIndex: 1,
-          }}
-          onMouseEnter={e => {
-            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,1)";
-            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.7)";
-          }}
-          onMouseLeave={e => {
-            (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.60)";
-            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.30)";
+            color: "#F8F6F2",
+            fontFamily: "'Cormorant Garamond', serif",
+            fontWeight: 300,
+            fontSize: "clamp(48px, 9vw, 120px)",
+            letterSpacing: "0.35em",
+            textIndent: "0.35em",
+            textShadow: "0 2px 40px rgba(0,0,0,0.7), 0 0 80px rgba(0,0,0,0.4)",
+            textAlign: "center",
           }}
         >
-          Skip Intro
-        </button>
+          LITTORAL
+        </div>
       </div>
     </>
   );
