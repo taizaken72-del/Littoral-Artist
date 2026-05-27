@@ -12,8 +12,26 @@ export default function IntroOverlay() {
   const [visible, setVisible] = useState(true);
   const [showLogo, setShowLogo] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0);
-  const [videoError, setVideoError] = useState(false);
+  const [videoError, setVideoError] = useState(true); // assume missing until proven loadable
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Pre-flight check: does /intro-ocean.mp4 actually exist?
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/intro-ocean.mp4", { method: "HEAD" })
+      .then(r => {
+        if (cancelled) return;
+        const ct = r.headers.get("content-type") ?? "";
+        // Must be 200 OK *and* a video mime type (dev server serves index.html for missing files)
+        setVideoError(!(r.ok && ct.startsWith("video/")));
+      })
+      .catch(() => {
+        if (!cancelled) setVideoError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const dismiss = useCallback(() => {
     if (typeof sessionStorage !== "undefined") sessionStorage.setItem(STORAGE_KEY, "1");
