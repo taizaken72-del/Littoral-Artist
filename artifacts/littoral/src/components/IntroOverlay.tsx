@@ -1,58 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
 
 const STORAGE_KEY = "littoral_intro_seen";
-
-// ─── Loop timing (seconds) ───────────────────────────────────────────────────
-const LOGO_APPEAR_S = 2.8; // when the logo fades in after each video restart
-const LOGO_HOLD_S   = 5.0; // how long the logo stays before the cycle restarts
 
 export default function IntroOverlay() {
   const alreadySeen =
     typeof sessionStorage !== "undefined" && !!sessionStorage.getItem(STORAGE_KEY);
   const [visible, setVisible] = useState(!alreadySeen);
-  const [showLogo, setShowLogo] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0);
   const [videoError, setVideoError] = useState(false); // optimistic; onError flips it
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const dismiss = useCallback(() => {
     if (typeof sessionStorage !== "undefined") sessionStorage.setItem(STORAGE_KEY, "1");
-    setShowLogo(false);
     setOverlayOpacity(0);
     setTimeout(() => setVisible(false), 950);
   }, []);
 
   useEffect(() => {
     if (!visible) return;
-
-    // Fade overlay in
     const fadeInTimer = setTimeout(() => setOverlayOpacity(1), 30);
-
-    // ─── Looping cycle: video plays → logo appears → logo holds → restart ──
-    const CYCLE_MS = (LOGO_APPEAR_S + LOGO_HOLD_S) * 1000;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-
-    const runCycle = () => {
-      setShowLogo(false);
-      const v = videoRef.current;
-      if (v && !videoError) {
-        try {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        } catch {}
-      }
-      timers.push(setTimeout(() => setShowLogo(true), LOGO_APPEAR_S * 1000));
-    };
-
-    runCycle();
-    const cycleInterval = setInterval(runCycle, CYCLE_MS);
-
-    return () => {
-      clearTimeout(fadeInTimer);
-      clearInterval(cycleInterval);
-      timers.forEach(clearTimeout);
-    };
+    return () => clearTimeout(fadeInTimer);
   }, [visible]);
 
   if (!visible) return null;
@@ -153,31 +120,6 @@ export default function IntroOverlay() {
             pointerEvents: "none",
           }}
         />
-
-        {/* LITTORAL logo */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-            opacity: showLogo ? 1 : 0,
-            transition: "opacity 1.2s ease-in-out",
-          }}
-        >
-          <img
-            src={logoPath}
-            alt="LITTORAL"
-            style={{
-              width: "min(420px, 60vw)",
-              mixBlendMode: "screen",
-              filter:
-                "brightness(0) invert(1) drop-shadow(0 2px 32px rgba(80,180,255,0.5))",
-            }}
-          />
-        </div>
 
         {/* Skip Intro */}
         <button
