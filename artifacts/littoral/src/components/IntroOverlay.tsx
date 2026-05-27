@@ -8,30 +8,13 @@ const LOGO_APPEAR_S = 2.8; // when the logo fades in after each video restart
 const LOGO_HOLD_S   = 5.0; // how long the logo stays before the cycle restarts
 
 export default function IntroOverlay() {
-  // ─── TESTING: always show regardless of sessionStorage ───────────────────
-  const [visible, setVisible] = useState(true);
+  const alreadySeen =
+    typeof sessionStorage !== "undefined" && !!sessionStorage.getItem(STORAGE_KEY);
+  const [visible, setVisible] = useState(!alreadySeen);
   const [showLogo, setShowLogo] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0);
-  const [videoError, setVideoError] = useState(true); // assume missing until proven loadable
+  const [videoError, setVideoError] = useState(false); // optimistic; onError flips it
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Pre-flight check: does /intro-ocean.mp4 actually exist?
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/intro-ocean.mp4", { method: "HEAD" })
-      .then(r => {
-        if (cancelled) return;
-        const ct = r.headers.get("content-type") ?? "";
-        // Must be 200 OK *and* a video mime type (dev server serves index.html for missing files)
-        setVideoError(!(r.ok && ct.startsWith("video/")));
-      })
-      .catch(() => {
-        if (!cancelled) setVideoError(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const dismiss = useCallback(() => {
     if (typeof sessionStorage !== "undefined") sessionStorage.setItem(STORAGE_KEY, "1");
@@ -76,26 +59,6 @@ export default function IntroOverlay() {
 
   return (
     <>
-      {/* ── DEBUG LABEL — remove when done testing ── */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: 12,
-          left: 12,
-          zIndex: 10001,
-          background: "rgba(255,50,50,0.85)",
-          color: "#fff",
-          fontSize: 11,
-          fontFamily: "monospace",
-          padding: "4px 10px",
-          borderRadius: 4,
-          pointerEvents: "none",
-          letterSpacing: "0.05em",
-        }}
-      >
-        INTRO ACTIVE · {videoError ? "⚠ upload /public/intro-ocean.mp4" : "▶ video"}
-      </div>
-
       <div
         style={{
           position: "fixed",
@@ -130,6 +93,7 @@ export default function IntroOverlay() {
           playsInline
           onError={() => setVideoError(true)}
           onCanPlay={() => setVideoError(false)}
+          preload="auto"
           style={{
             position: "absolute",
             inset: 0,
@@ -137,10 +101,12 @@ export default function IntroOverlay() {
             height: "100%",
             objectFit: "cover",
             display: videoError ? "none" : "block",
+            // subtle cinematic grade to mask low-res source
+            filter: "contrast(1.08) saturate(1.12) brightness(0.96)",
           }}
         >
-          <source src="/intro-ocean.mp4" type="video/mp4" />
           <source src="/intro-ocean.webm" type="video/webm" />
+          <source src="/intro-ocean.mp4" type="video/mp4" />
         </video>
 
         {/* Fallback when no video file is present yet */}
