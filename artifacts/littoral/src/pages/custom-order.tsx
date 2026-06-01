@@ -332,6 +332,8 @@ export default function CustomOrder() {
                 <label htmlFor="co-name" className="text-xs tracking-widest uppercase text-[#F8F6F2]/70">Name</label>
                 <Input
                   id="co-name"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -343,6 +345,8 @@ export default function CustomOrder() {
                 <label htmlFor="co-email" className="text-xs tracking-widest uppercase text-[#F8F6F2]/70">Email</label>
                 <Input
                   id="co-email"
+                  name="email"
+                  autoComplete="email"
                   required
                   type="email"
                   value={email}
@@ -355,6 +359,8 @@ export default function CustomOrder() {
                 <label htmlFor="co-notes" className="text-xs tracking-widest uppercase text-[#F8F6F2]/70">Notes</label>
                 <Textarea
                   id="co-notes"
+                  name="notes"
+                  autoComplete="off"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="border-b border-white/30 bg-transparent rounded-none px-0 text-[#F8F6F2] placeholder:text-white/30 focus-visible:ring-0 focus-visible:border-[#BFA37A] transition-colors min-h-[90px] resize-none"

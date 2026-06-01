@@ -85,6 +85,7 @@ export default function Viewing() {
               <Input
                 id="pv-name"
                 name="name"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -98,6 +99,7 @@ export default function Viewing() {
               <Input
                 id="pv-email"
                 name="email"
+                autoComplete="email"
                 required
                 type="email"
                 value={email}
@@ -112,6 +114,7 @@ export default function Viewing() {
               <Textarea
                 id="pv-message"
                 name="message"
+                autoComplete="off"
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
