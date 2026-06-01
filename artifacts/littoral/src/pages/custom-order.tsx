@@ -39,6 +39,7 @@ const COLORS: ColorOption[] = [
   { value: "midnight", label: "Midnight Black", swatch: "#1A1A1A" },
   { value: "translucent", label: "Sea Glass (Clear)", swatch: "#CBD8D2" },
   { value: "pearl", label: "Pearl White", swatch: "#EDEAE2" },
+  { value: "other", label: "Other", swatch: "conic-gradient(from 90deg, #1B4965, #0F5C4D, #2BA4A0, #EDEAE2, #1B4965)" },
 ];
 
 const FINISHES: Option[] = [
@@ -63,6 +64,7 @@ interface Config {
   customSize: string;
   wood: string;
   color: string;
+  customColor: string;
   finish: string;
   base: string;
 }
@@ -73,6 +75,7 @@ const initialConfig: Config = {
   customSize: "",
   wood: "",
   color: "",
+  customColor: "",
   finish: "",
   base: "",
 };
@@ -102,6 +105,7 @@ export default function CustomOrder() {
     else if (config.size === "custom" && !config.customSize.trim()) m.push("Dimensions");
     if (!config.wood) m.push("Wood");
     if (!config.color) m.push("Epoxy Color");
+    else if (config.color === "other" && !config.customColor.trim()) m.push("Color Description");
     if (!config.finish) m.push("Finish");
     if (needsBase && !config.base) m.push("Base");
     return m;
@@ -120,7 +124,13 @@ export default function CustomOrder() {
       lines.push({ label: "Size", value: sizeVal });
     }
     if (config.wood) lines.push({ label: "Wood", value: labelFor(WOODS, config.wood) });
-    if (config.color) lines.push({ label: "Epoxy Color", value: labelFor(COLORS, config.color) });
+    if (config.color) {
+      const colorVal =
+        config.color === "other" && config.customColor
+          ? config.customColor
+          : labelFor(COLORS, config.color);
+      lines.push({ label: "Epoxy Color", value: colorVal });
+    }
     if (config.finish) lines.push({ label: "Finish", value: labelFor(FINISHES, config.finish) });
     if (needsBase && config.base) lines.push({ label: "Base", value: labelFor(BASES, config.base) });
     if (isWallMounted) lines.push({ label: "Mounting", value: "Wall-mounted (no base)" });
@@ -219,6 +229,20 @@ export default function CustomOrder() {
                 );
               })}
             </div>
+            {config.color === "other" && (
+              <div className="mt-6 max-w-sm">
+                <label htmlFor="co-customcolor" className="text-xs tracking-widest uppercase text-[#1C1C1C] block mb-2">
+                  Describe Your Color
+                </label>
+                <Input
+                  id="co-customcolor"
+                  value={config.customColor}
+                  onChange={(e) => set("customColor", e.target.value)}
+                  className="border-b border-[#B8C0C2] bg-transparent rounded-none px-0 focus-visible:ring-0 focus-visible:border-[#1C1C1C] transition-colors"
+                  placeholder="e.g. dusty rose, smoky amber, custom blend..."
+                />
+              </div>
+            )}
           </Section>
 
           <Section index="05" title="Finish">
