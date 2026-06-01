@@ -210,10 +210,12 @@ export default function CustomOrder() {
             />
             {config.size === "custom" && (
               <div className="mt-6 max-w-sm">
-                <label className="text-xs tracking-widest uppercase text-[#1C1C1C] block mb-2">
+                <label htmlFor="co-customsize" className="text-xs tracking-widest uppercase text-[#1C1C1C] block mb-2">
                   Desired Dimensions
                 </label>
                 <Input
+                  id="co-customsize"
+                  name="customSize"
                   value={config.customSize}
                   onChange={(e) => set("customSize", e.target.value)}
                   className="border-b border-[#B8C0C2] bg-transparent rounded-none px-0 focus-visible:ring-0 focus-visible:border-[#1C1C1C] transition-colors"

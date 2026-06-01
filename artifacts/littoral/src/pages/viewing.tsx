@@ -81,8 +81,10 @@ export default function Viewing() {
         ) : (
           <form className="space-y-8 bg-[#F8F6F2] p-8 md:p-12 shadow-sm" onSubmit={handleSubmit}>
             <div className="space-y-2">
-              <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Name</label>
+              <label htmlFor="pv-name" className="text-xs tracking-widest uppercase text-[#1C1C1C]">Name</label>
               <Input
+                id="pv-name"
+                name="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -92,8 +94,10 @@ export default function Viewing() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Email</label>
+              <label htmlFor="pv-email" className="text-xs tracking-widest uppercase text-[#1C1C1C]">Email</label>
               <Input
+                id="pv-email"
+                name="email"
                 required
                 type="email"
                 value={email}
@@ -104,8 +108,10 @@ export default function Viewing() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs tracking-widest uppercase text-[#1C1C1C]">Inquiry Details</label>
+              <label htmlFor="pv-message" className="text-xs tracking-widest uppercase text-[#1C1C1C]">Inquiry Details</label>
               <Textarea
+                id="pv-message"
+                name="message"
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
