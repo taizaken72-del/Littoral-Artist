@@ -97,6 +97,7 @@ async function notifyByEmail(
       subject: `New ${label} — ${submission.name}`,
       text: textParts.join("\n"),
     });
+    log.info("Email notification sent");
   } catch (err) {
     log.error({ err }, "Failed to send email notification");
   }

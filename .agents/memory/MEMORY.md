@@ -1,1 +1,3 @@
 - [Orval codegen quirks](orval-codegen.md) — no zod for 201 responses; array schemas named `<OpId>ResponseItem`/`<OpId>Response`; grep generated exports before importing.
+- [Replit Mail](replit-mail.md) — free transactional email, no API key/connector; POST to managed mailer with X_REPLIT_TOKEN; not in integrations catalog.
+- [Drizzle duplicate-instance clash](drizzle-duplicate-instance.md) — import query helpers (desc/eq/and) from @workspace/db, not drizzle-orm, or typecheck breaks.

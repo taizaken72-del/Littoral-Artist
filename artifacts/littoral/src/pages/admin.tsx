@@ -32,7 +32,7 @@ export default function Admin() {
 
   const query = useListSubmissions<Submission[]>({
     query: {
-      queryKey: ["/api/submissions"],
+      queryKey: ["/api/submissions", password],
       enabled: password !== null,
       retry: false,
     },
@@ -74,6 +74,7 @@ export default function Admin() {
             type="password"
             value={passwordInput}
             onChange={(e) => setPasswordInput(e.target.value)}
+            autoComplete="current-password"
             autoFocus
             className="w-full border border-[#D8D2C6] bg-white px-4 py-3 text-[#1C1C1C] outline-none focus:border-[#BFA37A] transition-colors"
             placeholder="••••••••"
