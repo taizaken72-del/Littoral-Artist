@@ -20,6 +20,7 @@ import type {
   Error,
   HealthStatus,
   Submission,
+  SubmissionAccepted,
   SubmissionInput,
 } from "./api.schemas";
 
@@ -195,13 +196,16 @@ export const getCreateSubmissionUrl = () => {
 export const createSubmission = async (
   submissionInput: SubmissionInput,
   options?: RequestInit,
-): Promise<Submission> => {
-  return customFetch<Submission>(getCreateSubmissionUrl(), {
-    ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(submissionInput),
-  });
+): Promise<Submission | SubmissionAccepted> => {
+  return customFetch<Submission | SubmissionAccepted>(
+    getCreateSubmissionUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(submissionInput),
+    },
+  );
 };
 
 export const getCreateSubmissionMutationOptions = <

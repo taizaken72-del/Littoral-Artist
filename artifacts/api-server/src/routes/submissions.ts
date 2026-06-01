@@ -31,52 +31,82 @@ router.post("/submissions", async (req, res): Promise<void> => {
     return;
   }
 
-  let submission;
-  try {
-    [submission] = await db
-      .insert(submissionsTable)
-      .values({
-        type: parsed.data.type,
-        name: parsed.data.name,
-        email: parsed.data.email,
-        message: parsed.data.message ?? null,
-        details: parsed.data.details ?? null,
-      })
-      .returning();
+  const input = {
+    type: parsed.data.type,
+    name: parsed.data.name,
+    email: parsed.data.email,
+    message: parsed.data.message ?? null,
+    details: parsed.data.details ?? null,
+  };
 
-    req.log.info(
-      { id: submission.id, type: submission.type },
-      "Submission saved",
-    );
+  let submission: SubmissionRow | undefined;
+  try {
+    const rows = await db
+      .insert(submissionsTable)
+      .values(input)
+      .returning();
+    submission = rows[0];
+    if (submission) {
+      req.log.info(
+        { id: submission.id, type: submission.type },
+        "Submission saved",
+      );
+    }
   } catch (err) {
     req.log.error({ err }, "Failed to persist submission");
-    res.status(500).json({ error: "Failed to save submission" });
+  }
+
+  if (submission) {
+    // The submission is safely stored and visible on the admin page, so the
+    // email is a best-effort notification — fire-and-forget to keep the
+    // response fast. sendEmail retries internally on transient failures.
+    void notifyByEmail({ ...submission, persisted: true }, req.log);
+    res.status(201).json(submission);
     return;
   }
 
-  // Best-effort email notification. A failure here must never affect the
-  // submission, which is already safely persisted in the database.
-  void notifyByEmail(submission, req.log);
+  // The DB write failed, so email is now the ONLY delivery path. Await it and
+  // report the outcome accurately, so the client only triggers its mailto
+  // fallback as a true last resort (avoiding a duplicate notification).
+  const notified = await notifyByEmail(
+    { ...input, createdAt: new Date(), persisted: false },
+    req.log,
+  );
 
-  res.status(201).json(submission);
+  if (notified) {
+    res.status(202).json({ persisted: false, notified: true });
+    return;
+  }
+
+  res.status(500).json({ error: "Failed to save submission" });
 });
 
 type SubmissionRow = typeof submissionsTable.$inferSelect;
 
+interface NotificationPayload {
+  type: string;
+  name: string;
+  email: string;
+  message?: string | null;
+  details?: unknown;
+  createdAt: Date;
+  persisted: boolean;
+}
+
 async function notifyByEmail(
-  submission: SubmissionRow,
+  submission: NotificationPayload,
   log: { error: (obj: unknown, msg?: string) => void; info: (msg: string) => void },
-): Promise<void> {
+): Promise<boolean> {
   const to = process.env.NOTIFICATION_EMAIL;
   if (!to) {
     log.info("NOTIFICATION_EMAIL not set — skipping email notification");
-    return;
+    return false;
   }
 
   const label = TYPE_LABELS[submission.type] ?? submission.type;
   const detailLines =
     submission.details && typeof submission.details === "object"
-      ? Object.entries(submission.details as Record<string, unknown>)
+      ? Object.entries(submission.details)
           .map(([k, v]) => `${k}: ${String(v)}`)
           .join("\n")
       : "";
@@ -90,6 +120,13 @@ async function notifyByEmail(
   if (detailLines) textParts.push("", "— Configuration —", detailLines);
   if (submission.message) textParts.push("", "— Notes —", submission.message);
   textParts.push("", `Received: ${submission.createdAt.toISOString()}`);
+  if (!submission.persisted) {
+    textParts.push(
+      "",
+      "⚠ NOTE: This submission could not be saved to the database and will",
+      "not appear on the admin page. Please record these details manually.",
+    );
+  }
 
   try {
     await sendEmail({
@@ -98,8 +135,10 @@ async function notifyByEmail(
       text: textParts.join("\n"),
     });
     log.info("Email notification sent");
+    return true;
   } catch (err) {
     log.error({ err }, "Failed to send email notification");
+    return false;
   }
 }
 

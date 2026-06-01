@@ -67,8 +67,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Submission"
+        "202":
+          description: >-
+            Accepted but not persisted. The database write failed; the artist
+            was notified by email instead. Treat as a successful submission.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionAccepted"
         "400":
           description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: >-
+            The submission could not be saved and the email notification also
+            failed. The client falls back to opening a prefilled mailto.
           content:
             application/json:
               schema:
@@ -120,6 +136,16 @@ components:
         createdAt:
           type: string
           format: date-time
+    SubmissionAccepted:
+      type: object
+      required:
+        - persisted
+        - notified
+      properties:
+        persisted:
+          type: boolean
+        notified:
+          type: boolean
     SubmissionInput:
       type: object
       required:

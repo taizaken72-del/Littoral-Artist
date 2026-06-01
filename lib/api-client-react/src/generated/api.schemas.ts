@@ -38,6 +38,11 @@ export interface Submission {
   createdAt: string;
 }
 
+export interface SubmissionAccepted {
+  persisted: boolean;
+  notified: boolean;
+}
+
 export type SubmissionInputType =
   (typeof SubmissionInputType)[keyof typeof SubmissionInputType];
 

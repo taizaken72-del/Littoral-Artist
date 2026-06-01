@@ -1,3 +1,4 @@
 - [Orval codegen quirks](orval-codegen.md) — no zod for 201 responses; array schemas named `<OpId>ResponseItem`/`<OpId>Response`; grep generated exports before importing.
 - [Replit Mail](replit-mail.md) — free transactional email, no API key/connector; POST to managed mailer with X_REPLIT_TOKEN; not in integrations catalog.
 - [Drizzle duplicate-instance clash](drizzle-duplicate-instance.md) — import query helpers (desc/eq/and) from @workspace/db, not drizzle-orm, or typecheck breaks.
+- [Submission delivery semantics](submission-delivery.md) — POST /submissions: 201 (DB ok, fire-forget email) / 202 (DB fail, awaited email) / 500 (both fail → client mailto); avoids duplicate notifications.

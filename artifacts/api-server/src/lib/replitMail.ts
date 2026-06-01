@@ -28,7 +28,7 @@ function getAuthToken(): string {
   return token;
 }
 
-export async function sendEmail(message: MailMessage): Promise<void> {
+async function sendOnce(message: MailMessage): Promise<void> {
   const authToken = getAuthToken();
 
   const response = await fetch(MAILER_ENDPOINT, {
@@ -52,4 +52,29 @@ export async function sendEmail(message: MailMessage): Promise<void> {
       `Replit Mail send failed (${response.status} ${response.statusText}): ${detail}`,
     );
   }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Send an email, retrying on transient failures so a notification is delivered
+ * whenever possible. Throws only after all attempts are exhausted.
+ */
+export async function sendEmail(
+  message: MailMessage,
+  attempts = 3,
+): Promise<void> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      await sendOnce(message);
+      return;
+    } catch (err) {
+      lastError = err;
+      if (attempt < attempts) await sleep(attempt * 500);
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("Replit Mail send failed");
 }

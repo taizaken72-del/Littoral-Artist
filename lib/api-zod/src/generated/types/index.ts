@@ -9,6 +9,7 @@
 export * from "./error";
 export * from "./healthStatus";
 export * from "./submission";
+export * from "./submissionAccepted";
 export * from "./submissionDetails";
 export * from "./submissionInput";
 export * from "./submissionInputDetails";
