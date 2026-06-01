@@ -33,6 +33,7 @@ export default function Navbar() {
       </Link>
       <div className="hidden md:flex items-center space-x-12">
         <Link href="/collection" className={linkClass}>Collection</Link>
+        <Link href="/custom-order" className={linkClass}>Custom Order</Link>
         <Link href="/about" className={linkClass}>About</Link>
         <Link href="/viewing" className={linkClass}>Private Viewing</Link>
       </div>

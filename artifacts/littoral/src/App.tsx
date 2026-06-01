@@ -9,6 +9,7 @@ import Collection from "@/pages/collection";
 import ArtworkDetail from "@/pages/artwork-detail";
 import About from "@/pages/about";
 import Viewing from "@/pages/viewing";
+import CustomOrder from "@/pages/custom-order";
 import NotFound from "@/pages/not-found";
 import Navbar from "@/components/Navbar";
 
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/collection" component={Collection} />
       <Route path="/collection/:id" component={ArtworkDetail} />
       <Route path="/about" component={About} />
+      <Route path="/custom-order" component={CustomOrder} />
       <Route path="/viewing" component={Viewing} />
       <Route component={NotFound} />
     </Switch>
