@@ -3,6 +3,7 @@ import { MoveRight, Mail } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 import FadeIn from "@/components/FadeIn";
 import { artworks } from "@/lib/data";
+import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
 
 export default function Home() {
   const selectedIds = ["littoral-iv", "littoral-vi", "littoral-vii"];
@@ -11,8 +12,10 @@ export default function Home() {
   return (
     <div className="w-full flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden text-[#F8F6F2]">
-        <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4 absolute bottom-16" duration={1.2} delay={4}>
+      <section className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#183C3F] text-[#F8F6F2]">
+        <div className="absolute inset-0 z-0 bg-[#1C2A2E]"></div>
+        <FadeIn className="z-10 flex flex-col items-center justify-center text-center px-4" duration={1.2}>
+          <img src={logoPath} alt="LITTORAL" className="w-[300px] md:w-[500px] mb-12" style={{ mixBlendMode: "screen" }} />
           <Link href="/viewing" className="group flex items-center space-x-3 text-sm tracking-[0.2em] uppercase opacity-80 hover:opacity-100 transition-opacity">
             <span>Private Viewing</span>
             <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

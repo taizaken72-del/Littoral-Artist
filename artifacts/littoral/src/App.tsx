@@ -11,7 +11,6 @@ import About from "@/pages/about";
 import Viewing from "@/pages/viewing";
 import NotFound from "@/pages/not-found";
 import Navbar from "@/components/Navbar";
-import IntroOverlay from "@/components/IntroOverlay";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -41,15 +40,12 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <div className="text-[#1C1C1C] min-h-screen selection:bg-[#BFA37A] selection:text-white relative">
-            <IntroOverlay />
+          <div className="bg-[#F8F6F2] text-[#1C1C1C] min-h-screen selection:bg-[#BFA37A] selection:text-white">
             <ScrollToTop />
-            <div className="relative" style={{ zIndex: 10 }}>
-              <Navbar />
-              <main>
-                <Router />
-              </main>
-            </div>
+            <Navbar />
+            <main>
+              <Router />
+            </main>
           </div>
         </WouterRouter>
         <Toaster />
