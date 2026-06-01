@@ -27,6 +27,28 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
   /submissions:
+    get:
+      operationId: listSubmissions
+      tags: [submissions]
+      summary: List submissions
+      description: Returns all submissions, newest first. Requires admin authorization.
+      security:
+        - adminAuth: []
+      responses:
+        "200":
+          description: A list of submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Submission"
+        "401":
+          description: Missing or invalid admin credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
     post:
       operationId: createSubmission
       tags: [submissions]
@@ -52,6 +74,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 components:
+  securitySchemes:
+    adminAuth:
+      type: http
+      scheme: bearer
+      description: Admin password supplied as a bearer token
   schemas:
     HealthStatus:
       type: object

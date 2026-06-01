@@ -16,6 +16,21 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
+ * Returns all submissions, newest first. Requires admin authorization.
+ * @summary List submissions
+ */
+export const ListSubmissionsResponseItem = zod.object({
+  id: zod.number(),
+  type: zod.enum(["custom_order", "private_viewing"]),
+  name: zod.string(),
+  email: zod.string(),
+  message: zod.string().nullish(),
+  details: zod.record(zod.string(), zod.unknown()).nullish(),
+  createdAt: zod.coerce.date(),
+});
+export const ListSubmissionsResponse = zod.array(ListSubmissionsResponseItem);
+
+/**
  * Persist a custom order or private viewing request
  * @summary Create a submission
  */
