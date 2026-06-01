@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: submissions
+    description: Form submissions (custom orders and private viewing requests)
 paths:
   /healthz:
     get:
@@ -24,6 +26,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /submissions:
+    post:
+      operationId: createSubmission
+      tags: [submissions]
+      summary: Create a submission
+      description: Persist a custom order or private viewing request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +60,57 @@ components:
           type: string
       required:
         - status
-
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    Submission:
+      type: object
+      required:
+        - id
+        - type
+        - name
+        - email
+        - createdAt
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [custom_order, private_viewing]
+        name:
+          type: string
+        email:
+          type: string
+        message:
+          type: ["string", "null"]
+        details:
+          type: ["object", "null"]
+          additionalProperties: true
+        createdAt:
+          type: string
+          format: date-time
+    SubmissionInput:
+      type: object
+      required:
+        - type
+        - name
+        - email
+      properties:
+        type:
+          type: string
+          enum: [custom_order, private_viewing]
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          minLength: 1
+        message:
+          type: string
+        details:
+          type: object
+          additionalProperties: true

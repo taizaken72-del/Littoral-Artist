@@ -14,3 +14,16 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Persist a custom order or private viewing request
+ * @summary Create a submission
+ */
+
+export const CreateSubmissionBody = zod.object({
+  type: zod.enum(["custom_order", "private_viewing"]),
+  name: zod.string().min(1),
+  email: zod.string().min(1),
+  message: zod.string().optional(),
+  details: zod.record(zod.string(), zod.unknown()).optional(),
+});

@@ -8,3 +8,52 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Error {
+  error: string;
+}
+
+export type SubmissionType =
+  (typeof SubmissionType)[keyof typeof SubmissionType];
+
+export const SubmissionType = {
+  custom_order: "custom_order",
+  private_viewing: "private_viewing",
+} as const;
+
+/**
+ * @nullable
+ */
+export type SubmissionDetails = { [key: string]: unknown } | null;
+
+export interface Submission {
+  id: number;
+  type: SubmissionType;
+  name: string;
+  email: string;
+  /** @nullable */
+  message?: string | null;
+  /** @nullable */
+  details?: SubmissionDetails;
+  createdAt: string;
+}
+
+export type SubmissionInputType =
+  (typeof SubmissionInputType)[keyof typeof SubmissionInputType];
+
+export const SubmissionInputType = {
+  custom_order: "custom_order",
+  private_viewing: "private_viewing",
+} as const;
+
+export type SubmissionInputDetails = { [key: string]: unknown };
+
+export interface SubmissionInput {
+  type: SubmissionInputType;
+  /** @minLength 1 */
+  name: string;
+  /** @minLength 1 */
+  email: string;
+  message?: string;
+  details?: SubmissionInputDetails;
+}

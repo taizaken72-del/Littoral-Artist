@@ -3,6 +3,7 @@ import FadeIn from "@/components/FadeIn";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Check } from "lucide-react";
+import { useCreateSubmission } from "@workspace/api-client-react";
 
 type Option = { value: string; label: string; note?: string };
 type ColorOption = Option & { swatch: string };
@@ -89,6 +90,10 @@ export default function CustomOrder() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [fallbackUsed, setFallbackUsed] = useState(false);
+
+  const createSubmission = useCreateSubmission();
 
   const isWallMounted = config.application === "wall-art";
   const needsBase = ["dining-table", "coffee-table", "console-table", "side-table"].includes(
@@ -137,15 +142,39 @@ export default function CustomOrder() {
     return lines;
   }, [config, needsBase, isWallMounted]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!isComplete) return;
+  const sendMailtoFallback = () => {
     const specLines = summary.map((s) => `${s.label}: ${s.value}`).join("\n");
     const subject = encodeURIComponent(`Custom Commission Request — ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n— Configuration —\n${specLines}\n\n— Notes —\n${notes || "(none)"}`
     );
     window.location.href = `mailto:romi@nosaraart.com?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isComplete || createSubmission.isPending) return;
+
+    const details: Record<string, string> = {};
+    for (const line of summary) details[line.label] = line.value;
+
+    try {
+      await createSubmission.mutateAsync({
+        data: {
+          type: "custom_order",
+          name,
+          email,
+          message: notes || undefined,
+          details,
+        },
+      });
+      setSubmitted(true);
+    } catch {
+      // If the database save fails for any reason, fall back to email so the
+      // request is never silently lost.
+      setFallbackUsed(true);
+      sendMailtoFallback();
+    }
   };
 
   return (
@@ -331,22 +360,49 @@ export default function CustomOrder() {
                 />
               </div>
 
-              {!isComplete && (
-                <p className="text-[#BFA37A]/90 text-xs font-light text-center leading-relaxed">
-                  Still to choose: {missing.join(", ")}
-                </p>
+              {submitted ? (
+                <div className="border border-[#BFA37A]/40 bg-[#BFA37A]/10 px-6 py-5 text-center space-y-2">
+                  <Check className="w-5 h-5 mx-auto text-[#BFA37A]" />
+                  <p className="text-[#F8F6F2] text-sm">
+                    Thank you, {name.split(" ")[0] || "there"} — your commission request has been received.
+                  </p>
+                  <p className="text-[#F8F6F2]/50 text-xs font-light">
+                    We will respond within 2 business days with a quote and timeline.
+                  </p>
+                </div>
+              ) : fallbackUsed ? (
+                <div className="border border-[#BFA37A]/40 bg-[#BFA37A]/10 px-6 py-5 text-center space-y-3">
+                  <p className="text-[#F8F6F2] text-sm">
+                    We opened an email with your configuration so it isn't lost. Please press send to complete your request.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={sendMailtoFallback}
+                    className="text-[#BFA37A] text-xs tracking-[0.2em] uppercase underline underline-offset-4 hover:text-[#F8F6F2] transition-colors"
+                  >
+                    Reopen email
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {!isComplete && (
+                    <p className="text-[#BFA37A]/90 text-xs font-light text-center leading-relaxed">
+                      Still to choose: {missing.join(", ")}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={!isComplete || createSubmission.isPending}
+                    className="w-full flex items-center justify-center gap-2 border border-[#BFA37A] bg-[#BFA37A] text-[#1C2A2E] px-8 py-4 text-sm tracking-[0.2em] uppercase enabled:hover:bg-transparent enabled:hover:text-[#BFA37A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    <Check className="w-4 h-4" />
+                    {createSubmission.isPending ? "Submitting..." : "Submit Commission"}
+                  </button>
+                  <p className="text-[#F8F6F2]/40 text-xs font-light text-center leading-relaxed">
+                    We will respond within 2 business days with a quote and timeline.
+                  </p>
+                </>
               )}
-              <button
-                type="submit"
-                disabled={!isComplete}
-                className="w-full flex items-center justify-center gap-2 border border-[#BFA37A] bg-[#BFA37A] text-[#1C2A2E] px-8 py-4 text-sm tracking-[0.2em] uppercase enabled:hover:bg-transparent enabled:hover:text-[#BFA37A] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <Check className="w-4 h-4" />
-                Submit Commission
-              </button>
-              <p className="text-[#F8F6F2]/40 text-xs font-light text-center leading-relaxed">
-                We will respond within 2 business days with a quote and timeline.
-              </p>
             </form>
           </div>
         </FadeIn>

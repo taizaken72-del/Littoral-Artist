@@ -1,0 +1,1 @@
+- [Orval codegen quirks](orval-codegen.md) — no zod for 201 responses; array schemas named `<OpId>ResponseItem`/`<OpId>Response`; grep generated exports before importing.
