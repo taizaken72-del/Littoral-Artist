@@ -3,6 +3,12 @@ import { db, submissionsTable, desc } from "@workspace/db";
 import { CreateSubmissionBody } from "@workspace/api-zod";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { sendEmail } from "../lib/replitMail";
+import {
+  writeBackup,
+  markSynced,
+  loadPending,
+  type PendingSubmission,
+} from "../lib/submissionBackup";
 
 const router: IRouter = Router();
 
@@ -39,6 +45,18 @@ router.post("/submissions", async (req, res): Promise<void> => {
     details: parsed.data.details ?? null,
   };
 
+  // ── Step 1: Write to disk immediately ──────────────────────────────────────
+  // This is the safety net. The file persists across restarts and is replayed
+  // into the DB on next boot if the DB write below never completes.
+  let backupId: string | null = null;
+  try {
+    backupId = writeBackup(input);
+    req.log.info({ backupId }, "Submission written to disk backup");
+  } catch (err) {
+    req.log.error({ err }, "Disk backup failed — continuing anyway");
+  }
+
+  // ── Step 2: Save to database ───────────────────────────────────────────────
   let submission: SubmissionRow | undefined;
   try {
     const rows = await db
@@ -47,27 +65,23 @@ router.post("/submissions", async (req, res): Promise<void> => {
       .returning();
     submission = rows[0];
     if (submission) {
-      req.log.info(
-        { id: submission.id, type: submission.type },
-        "Submission saved",
-      );
+      req.log.info({ id: submission.id, type: submission.type }, "Submission saved to DB");
+      if (backupId) markSynced(backupId);
     }
   } catch (err) {
-    req.log.error({ err }, "Failed to persist submission");
+    req.log.error({ err }, "Failed to persist submission to DB");
   }
 
   if (submission) {
-    // The submission is safely stored and visible on the admin page, so the
-    // email is a best-effort notification — fire-and-forget to keep the
-    // response fast. sendEmail retries internally on transient failures.
+    // DB succeeded — email is best-effort (fire-and-forget).
     void notifyByEmail({ ...submission, persisted: true }, req.log);
     res.status(201).json(submission);
     return;
   }
 
-  // The DB write failed, so email is now the ONLY delivery path. Await it and
-  // report the outcome accurately, so the client only triggers its mailto
-  // fallback as a true last resort (avoiding a duplicate notification).
+  // ── Step 3: DB failed — email is the only live delivery path ──────────────
+  // The disk backup already captured the data, so even if email also fails
+  // the submission will be recovered on next server boot.
   const notified = await notifyByEmail(
     { ...input, createdAt: new Date(), persisted: false },
     req.log,
@@ -78,8 +92,69 @@ router.post("/submissions", async (req, res): Promise<void> => {
     return;
   }
 
+  // Both DB and email failed. Disk backup is intact — data is not lost.
+  // The client will show a mailto fallback as a last resort for the visitor.
   res.status(500).json({ error: "Failed to save submission" });
 });
+
+// ── Startup recovery ─────────────────────────────────────────────────────────
+// Called once when the server boots. Replays any submissions that were written
+// to disk but never confirmed in the DB (e.g. due to a crash or DB outage).
+
+export async function recoverPendingSubmissions(log: {
+  info: (obj: unknown, msg?: string) => void;
+  warn: (obj: unknown, msg?: string) => void;
+  error: (obj: unknown, msg?: string) => void;
+}): Promise<void> {
+  const pending = loadPending();
+  if (pending.length === 0) return;
+
+  log.info({ count: pending.length }, "Recovering pending submissions from disk");
+
+  for (const entry of pending) {
+    await recoverOne(entry, log);
+  }
+}
+
+async function recoverOne(
+  entry: PendingSubmission,
+  log: {
+    info: (obj: unknown, msg?: string) => void;
+    warn: (obj: unknown, msg?: string) => void;
+    error: (obj: unknown, msg?: string) => void;
+  },
+): Promise<void> {
+  const input = {
+    type: entry.type,
+    name: entry.name,
+    email: entry.email,
+    message: entry.message ?? null,
+    details: entry.details ?? null,
+  };
+
+  try {
+    const rows = await db.insert(submissionsTable).values(input).returning();
+    const saved = rows[0];
+    if (saved) {
+      markSynced(entry.backupId);
+      log.info(
+        { id: saved.id, backupId: entry.backupId },
+        "Recovered pending submission into DB",
+      );
+      void notifyByEmail(
+        { ...saved, persisted: true },
+        log,
+      );
+    }
+  } catch (err) {
+    log.warn(
+      { err, backupId: entry.backupId },
+      "Recovery DB insert failed — will retry on next boot",
+    );
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
 type SubmissionRow = typeof submissionsTable.$inferSelect;
 
@@ -106,7 +181,7 @@ async function notifyByEmail(
   const label = TYPE_LABELS[submission.type] ?? submission.type;
   const detailLines =
     submission.details && typeof submission.details === "object"
-      ? Object.entries(submission.details)
+      ? Object.entries(submission.details as Record<string, unknown>)
           .map(([k, v]) => `${k}: ${String(v)}`)
           .join("\n")
       : "";
