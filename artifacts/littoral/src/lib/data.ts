@@ -121,12 +121,14 @@ export const artworks: Artwork[] = [
     id: "flat-earth",
     title: "Flat Earth",
     medium: "Live edge wood and epoxy resin",
+    dimensions: "42 inches diameter",
     images: ["/artwork-flat-earth.jpg"],
   },
   {
     id: "rocky-point",
     title: "Rocky Point",
     medium: "Live edge wood and epoxy resin",
+    dimensions: "72×30 inches",
     images: ["/artwork-rocky-point.jpg"],
   },
 ];
