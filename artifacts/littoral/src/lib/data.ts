@@ -103,4 +103,30 @@ export const artworks: Artwork[] = [
     dimensions: "32×11.5 inches",
     images: [gallery10, alt10],
   },
+  {
+    id: "crystal-beach",
+    title: "Crystal Beach",
+    medium: "Live edge wood and epoxy resin",
+    dimensions: "24×72 inches",
+    images: ["/artwork-crystal-beach.jpg"],
+  },
+  {
+    id: "norman-island-bvi",
+    title: "Norman Island, BVI",
+    medium: "Live edge wood and epoxy resin",
+    dimensions: "19×23.5 inches",
+    images: ["/artwork-norman-island.jpg"],
+  },
+  {
+    id: "flat-earth",
+    title: "Flat Earth",
+    medium: "Live edge wood and epoxy resin",
+    images: ["/artwork-flat-earth.jpg"],
+  },
+  {
+    id: "rocky-point",
+    title: "Rocky Point",
+    medium: "Live edge wood and epoxy resin",
+    images: ["/artwork-rocky-point.jpg"],
+  },
 ];
