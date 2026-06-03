@@ -6,7 +6,7 @@ import { artworks } from "@/lib/data";
 import logoPath from "@assets/LITTORAL_-_2_1777751801101.png";
 
 export default function Home() {
-  const selectedIds = ["littoral-iv", "littoral-vi", "littoral-vii"];
+  const selectedIds = ["flat-earth", "rocky-point", "crystal-beach"];
   const featured = selectedIds.map((id) => artworks.find((a) => a.id === id)!).filter(Boolean);
 
   return (
